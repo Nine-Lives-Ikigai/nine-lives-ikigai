@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useHashNavigation, useResetScrollOnNavigate } from '../../utils/scroll';
 import { useLayoutStyles } from '../../utils/layout';
@@ -6,7 +6,7 @@ import ScrollToTop from './ScrollToTop';
 import Header from './Header';
 import Footer from './Footer';
 
-const Layout = ({ children, pagename = 'Home' }) => {
+const Layout = ({ children, pagename = 'Home' }: { children?: ReactNode; pagename?: string }) => {
   const location = useLocation();
   const {mainContent} = useLayoutStyles();
   

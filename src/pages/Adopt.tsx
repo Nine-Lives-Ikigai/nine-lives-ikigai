@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CatListing } from '../utils/cat';
+import type { CatListing } from '../utils/cat';
 import CatCard from '../components/CatCard';
 import CtaGroup from '../components/CtaGroup';
 import PageSection from '../components/PageSection';
