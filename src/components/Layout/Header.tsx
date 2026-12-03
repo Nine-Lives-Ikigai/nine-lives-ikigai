@@ -2,6 +2,7 @@ import { useState, type MouseEvent, type ChangeEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { headerData } from '../../utils/data';
 import { smoothScrollTo, scrollToTop, useSlimHeader } from '../../utils/scroll';
+import { THEME_TOGGLE } from '../../utils/theme';
 import { ThemeToggle } from '../ThemeToggle';
 
 const Header = () => {
@@ -75,7 +76,7 @@ const Header = () => {
           <span className="nav-icon"></span>
         </div>
 
-        <ThemeToggle />
+        {THEME_TOGGLE && <ThemeToggle />}
 
         <ul className={isNavOpen ? 'show-nav' : ''}>
           {links.map((link) => {

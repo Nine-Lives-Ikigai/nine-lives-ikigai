@@ -12,7 +12,11 @@
 }
 
 // Cat card
+// Grid items are border-box: grid-basis() in base/_grid.scss is the item's
+// outer width, and under content-box the border adds to it, so a full row
+// wraps (four service cards break into 3 + 1).
 .cat-card {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   margin: $space-md 0 0;
@@ -65,6 +69,7 @@
   border: 3px solid color(secondary, dark);
   border-radius: 16px;
   box-shadow: 2px 2px 4px 0 $gray-jet-50;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   margin: $space-md 0 0;
@@ -138,4 +143,14 @@
 
 .xl-card__title {
   text-align: center;
+}
+
+// Every grid item is border-box. The library's %flex-item is content-box, so the
+// padding of an item adds to its flex-basis and a full row (7 + 5, 6 + 6, four
+// cards) overflows and wraps to full width.
+@for $i from 1 through $grid-columns {
+  .flex__small--#{$i},
+  .flex__large--#{$i} {
+    box-sizing: border-box;
+  }
 }

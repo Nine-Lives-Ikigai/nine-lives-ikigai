@@ -4,6 +4,15 @@
 // Page sections: the padded band, its content wrapper, and the text styles
 // used inside it.
 
+// Page backdrop of the dark theme: a diagonal gradient on the page container.
+// The light theme keeps the flat surface. [data-theme] on <html>
+// (index.html, ThemeToggle.tsx) selects it.
+:root[data-theme='dark'] {
+  .main-container {
+    background-image: linear-gradient(135deg, color(gray, dark), color(gray, jet));
+  }
+}
+
 // Base section
 .section {
   padding: $space-sm 0 $space-md;

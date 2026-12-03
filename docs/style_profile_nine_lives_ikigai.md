@@ -95,7 +95,7 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 ## 3.4 Theme mechanics
 
-An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`).
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.ts` (and `TOGGLE` in the `index.html` script) is `false`, so the site shows only in `DEFAULT_THEME` (`dark`, the site's original colors) and `Header.tsx` does not render `ThemeToggle.tsx`. With the flag `true` the component flips `data-theme` through `utils/theme.ts`, saves the choice, and follows the operating system until a choice is saved. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`), flag and default. The dark theme's page container carries a diagonal gradient (`gray-dark` to `gray-jet`, `_sections.scss`); the light theme keeps the flat `surface`.
 
 A scoped band (3.1) sets the dark roles with `@include theme-dark`; the mixin comes from `utilities/_themes.scss`.
 
@@ -166,7 +166,7 @@ The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-sect
 
 | Selector | Set by | On | Styled in |
 |---|---|---|---|
-| `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
+| `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss`, `components/_sections.scss` |
 | `.fixed` | `Header.tsx` | `.header-container` | `_header.scss` |
 | `.header-container--slim` | `Header.tsx` (`useSlimHeader`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
 | `.show-nav` | `Header.tsx` | the nav `ul` | `_header.scss` |
@@ -192,7 +192,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.sho
 | `_cards` | `.flex-content`, `.card-grid`, `.cat-card`, `.cat-card__image`, `.cat-card__body`, `.cat-card__name`, `.cat-card__meta`, `.cat-card__description`, `.service-card`, `.service-card--alt`, `.service-card__number`, `.service-card__title`, `.service-card__description`, `.service-card__button`, `.xl-card`, `.xl-card__title` | Themed; service and xl cards brand |
 | `_filters` | `.filters__bar`, `.filters__controls`, `.filters__controls--open` | Layout only |
 | `_gallery` | `.cat-gallery`, `.cat-gallery__main`, `.cat-gallery__image`, `.cat-gallery__thumbnails`, `.thumbnail-button`, `.thumbnail-button--active`, `.gallery-button`, `.gallery-button--prev`, `.gallery-button--next`, `.gallery-button--lightbox-close`, `.cat-gallery__lightbox`, `.cat-gallery__lightbox-image`, `.cat-gallery__lightbox-counter` | Themed; buttons and lightbox brand |
-| `_sections` | `.section`, `.section--hero`, `.section--hero-small`, `.section--primary`, `.section--dark`, `.section__title`, `.section__label`, `.section__body`, `.cat-card__description`, `.section__content`, `.section__quote`, `.section__cite`, `.section__embed-frame` | Themed; `--primary` and `--dark` bands brand |
+| `_sections` | `.main-container`, `.section`, `.section--hero`, `.section--hero-small`, `.section--primary`, `.section--dark`, `.section__title`, `.section__label`, `.section__body`, `.cat-card__description`, `.section__content`, `.section__quote`, `.section__cite`, `.section__embed-frame` | Themed; `--primary` and `--dark` bands brand |
 | `_site-mixins` | `.center`, `.full` | None |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
