@@ -1,4 +1,6 @@
 @use '../utilities' as *;
+@use '../utilities/site-mixins' as *;
+@use '../utilities/themes' as *;
 
 // Buttons: the .button base and its variants, the filter chip and the
 // return-to-top circle.
@@ -6,7 +8,15 @@
   @include button-base;
 }
 
-// Variants
+// Variants. Each is a brand fill in both themes, so it takes the dark theme's
+// roles.
+.button--primary,
+.button--secondary,
+.button--gray,
+.button__return-top {
+  @include theme-dark;
+}
+
 .button--primary {
   background-color: color(primary, dark);
   border-color: color(secondary, light);
@@ -28,16 +38,17 @@
 }
 
 .button--gray {
-  background-color: $gray-darkest-50;
-  border-color: color(gray, light);
-  color: color(gray, lightest);
+  background-color: color(gray, dark);
+  border-color: color(gray, mild);
+  color: color(gray, light);
 
   @include hover-highlight {
     background-color: color(gray, mid);
   }
 }
 
-// Fixed circle at the bottom-right corner.
+// Fixed circle at the bottom-right corner. ScrollToTop.tsx adds .is-visible
+// past 100px of scroll.
 .button__return-top {
   @include icon-button;
 
@@ -47,12 +58,20 @@
   align-items: center;
   background-color: color(primary, dark);
   border-radius: 50%;
-  box-shadow: -2px 2px 4px 0 $gray-darkest-80;
+  box-shadow: -2px 2px 4px 0 $gray-jet-80;
+  color: color(secondary, light);
   display: flex;
   justify-content: center;
+  opacity: 0;
   transform: rotate(-90deg);
   transition: $transition;
+  visibility: hidden;
   z-index: $button-return-top;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
 
   // Chevron points right; the button's -90deg rotation turns it upward.
   span::after {
@@ -73,12 +92,12 @@
   }
 }
 
-// Filter chip. The 38px height matches the .button touch target. The active
-// state class is set by React state; the hover rule precedes it so an active
-// chip keeps its fill and dark text on hover.
+// Filter chip. The 38px height matches the .button touch target.
+// .button__chip--active is set by FilterGroup.tsx; the hover rule precedes it
+// so an active chip keeps its fill and text on hover.
 .button__chip {
   background-color: transparent;
-  border: 2px solid color(secondary, dark);
+  border: 2px solid theme(accent);
   border-radius: $radius-sm;
   cursor: pointer;
   font-size: 14px;
@@ -93,8 +112,8 @@
   }
 
   &.button__chip--active {
-    background-color: color(secondary, lightest);
-    color: color(gray, dark);
+    background-color: theme(accent);
+    color: theme(surface);
   }
 
   @include breakpoint($small-screen) {

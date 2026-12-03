@@ -68,9 +68,8 @@ export type PrivacyData = RawData['privacy'];
 
 const allCats = raw.cats as CatListing[];
 
-// The seed data includes a blank placeholder record (id "0000") used to pad
-// early development. Filter it out once, here, so no page has to guard
-// against an empty cat downstream.
+// Blank records (name "") are filtered out once, here, so no page has to
+// guard against an empty cat downstream.
 const realCats = allCats.filter((cat) => cat.name !== '');
 
 const findCatById = (id: string): CatListing | undefined =>

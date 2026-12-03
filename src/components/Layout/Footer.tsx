@@ -1,3 +1,5 @@
+import type { Ref } from 'react';
+
 import { footerData } from '../../utils/data';
 
 const socialLinks = [
@@ -23,11 +25,11 @@ const socialLinks = [
   },
 ];
 
-const Footer = () => {
+const Footer = ({ ref }: { ref?: Ref<HTMLDivElement> }) => {
   const { legalLine, taxExemptStatusNote, copyright, rights } = footerData;
 
   return (
-    <div className="footer-container">
+    <div className="footer-container" ref={ref}>
       <div className="footer-controls">
         <ul className="social-icon__container">
           {socialLinks.map(({ label, href, icon }) => (

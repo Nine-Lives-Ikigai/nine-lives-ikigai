@@ -1,73 +1,54 @@
+@use 'sass:math';
 @use '../utilities' as *;
 
-// 12-column flex grid. .flex__small--N sets the width from the narrowest
-// viewport; .flex__large--N sets it from $small-screen. An item may carry
-// both. Every item shares one base through %flex-item.
+// Column width as a share of the row, minus the gutter.
+@function grid-basis($columns) {
+  @return calc(#{math.percentage(math.div($columns, $grid-columns))} - #{$grid-gutter});
+}
 
-// Base flex container
 .flex-content {
-  align-items: flex-start;
+  align-items: start;
   display: flex;
   flex-wrap: wrap;
-  gap: $space-sm;
-  justify-content: center;
 }
 
-// Alignment modifiers (apply to .flex-content)
-.flex--tall {
-  height: 100%;
-}
-
-.flex--center {
-  align-items: center;
-}
-
-.flex--stretch {
-  align-items: stretch;
-}
-
-.flex--column {
-  flex-direction: column;
-}
-
-.flex--column-mobile {
-  flex-direction: column;
-
-  @include breakpoint($small-screen) {
-    flex-direction: row;
-  }
-}
-
-.flex--row {
-  flex-direction: row;
-}
-
-// border-box makes flex-basis the item's outer width, which is what
-// grid-basis() computes. Under content-box the item's padding and border add
-// to the basis, so a full row overflows and wraps.
+// Shared by every column class, independent of class order in markup.
 %flex-item {
-  box-sizing: border-box;
   flex: 1 1 100%;
+  margin: 0 0 $space-md;
   max-width: 100%;
   padding: 0 $space-xs;
 }
 
-// Every .flex__small--N rule is emitted before every .flex__large--N rule, so
-// an element carrying both gets the large behavior from $small-screen up.
+// Columns from the smallest width up.
 @for $i from 1 through $grid-columns {
   .flex__small--#{$i} {
     @extend %flex-item;
-
-    flex-basis: grid-basis($i, $space-sm);
+    flex: 1 1 grid-basis($i);
   }
 }
 
+// Columns from $small-screen up. Emitted after the small set so a
+// large class wins when an element carries both.
 @for $i from 1 through $grid-columns {
   .flex__large--#{$i} {
     @extend %flex-item;
 
     @include breakpoint($small-screen) {
-      flex-basis: grid-basis($i, $space-md);
+      flex: 1 1 grid-basis($i);
+      padding: 0 $space-sm;
+    }
+  }
+}
+
+// Columns from $medium-screen up. Emitted after the large set so a
+// wide class wins when an element carries both.
+@for $i from 1 through $grid-columns {
+  .flex__wide--#{$i} {
+    @extend %flex-item;
+
+    @include breakpoint($medium-screen) {
+      flex: 1 1 grid-basis($i);
       padding: 0 $space-sm;
     }
   }

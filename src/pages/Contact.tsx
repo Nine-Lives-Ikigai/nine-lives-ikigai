@@ -94,7 +94,7 @@ const Contact = ({ data }: ContactProps) => {
                     autoComplete="off"
                     tabIndex={-1}
                     aria-hidden="true"
-                    style={{ position: 'absolute', left: '-9999px' }}
+                    className="form__honeypot"
                     value={honeypot}
                     onChange={(e) => setHoneypot(e.target.value)}
                   />

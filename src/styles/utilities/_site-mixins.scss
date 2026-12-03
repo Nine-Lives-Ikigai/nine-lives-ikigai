@@ -1,0 +1,62 @@
+@use 'functions' as *;
+@use 'mixins' as *;
+@use 'variables' as *;
+
+// Shared hover affordance for bordered controls: border and text shift to
+// the text role. Extra declarations go in the content block.
+@mixin hover-highlight {
+  &:hover {
+    border-color: theme(text);
+    color: theme(text);
+
+    @content;
+  }
+}
+
+// Icon-only buttons: clears the size and spacing the base button look adds,
+// so the declared touch target holds.
+@mixin icon-button {
+  height: $touch-target;
+  margin: 0;
+  min-height: auto;
+  min-width: auto;
+  padding: 0;
+  width: $touch-target;
+}
+
+// Base button look, shared by the bare button element (components/_forms.scss)
+// and the .button class (components/_buttons.scss).
+@mixin button-base {
+  background-color: transparent;
+  border: 2px solid theme(accent);
+  border-radius: 10px;
+  box-shadow: 2px 2px 4px 0 $gray-jet-80;
+  color: theme(accent);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 16px;
+  margin: $space-md 0 0;
+  min-width: 80px;
+  padding: $space-sm $space-md;
+  text-align: center;
+  text-decoration: none;
+  transition: $transition;
+
+  &.center {
+    max-width: 120px;
+  }
+
+  &.full {
+    max-width: 100%;
+  }
+
+  @include hover-highlight {
+    box-shadow: none;
+    text-decoration: none;
+  }
+
+  @include breakpoint($small-screen) {
+    font-size: 16px;
+  }
+}

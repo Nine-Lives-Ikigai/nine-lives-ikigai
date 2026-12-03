@@ -1,4 +1,5 @@
 @use '../utilities' as *;
+@use '../utilities/themes' as *;
 
 // Cards: the card row, cat listing card, service card, and the extra large
 // card.
@@ -24,13 +25,6 @@
   width: 100%;
 }
 
-.cat-card__image--contain {
-  aspect-ratio: initial;
-  max-height: 600px;
-  object-fit: contain;
-  width: 100%;
-}
-
 .cat-card__body {
   display: flex;
   flex: 1;
@@ -44,37 +38,42 @@
 }
 
 .cat-card__meta {
-  color: color(secondary, mid);
+  color: theme(accent);
   font-weight: 700;
   letter-spacing: 1px;
   margin: $space-sm 0 0;
   text-transform: uppercase;
 
   span {
-    color: color(gray, lightest);
+    color: theme(text);
     font-weight: 400;
     text-transform: capitalize;
   }
 }
 
 .cat-card__description {
-  color: color(gray, light);
+  color: theme(text-muted);
   line-height: 1.6;
   margin: $space-sm 0 0;
 }
 
 // Service card: a column, so the optional button sits at the bottom of the
-// card whatever its height.
+// card whatever its height. A brand fill in both themes (the alternate card
+// is transparent and keeps the page's theme).
 .service-card {
   background-color: color(primary, mid);
   border: 3px solid color(secondary, dark);
   border-radius: 16px;
-  box-shadow: 2px 2px 4px 0 $gray-darkest-50;
+  box-shadow: 2px 2px 4px 0 $gray-jet-50;
   display: flex;
   flex-direction: column;
   margin: $space-md 0 0;
   padding-bottom: $space-sm;
   text-align: left;
+}
+
+.service-card:not(.service-card--alt) {
+  @include theme-dark;
 }
 
 // Alternate service card
@@ -83,17 +82,17 @@
 
   .service-card__number,
   .service-card__title {
-    color: color(secondary, lightest);
+    color: theme(accent);
   }
 
   .service-card__description {
-    color: color(secondary, mid);
+    color: theme(text-muted);
   }
 }
 
 // Service card content
 .service-card__number {
-  color: color(secondary, mid);
+  color: theme(accent);
   display: inline-block;
   font-size: 18px;
   font-weight: 700;
@@ -101,7 +100,7 @@
 }
 
 .service-card__title {
-  color: color(gray, lightest);
+  color: theme(text);
   font-size: 20px;
   margin: $space-sm $space-sm 0;
 
@@ -112,7 +111,7 @@
 
 // Grows to fill the card, which pushes the button to the bottom.
 .service-card__description {
-  color: color(gray, lightest);
+  color: theme(text);
   flex-grow: 1;
   line-height: 1.6;
   margin: $space-sm $space-sm 0;
@@ -123,12 +122,14 @@
   margin: $space-sm;
 }
 
-// Extra large card (Under Construction and 404)
+// Extra large card (Under Construction and 404). A brand fill in both themes.
 .xl-card {
+  @include theme-dark;
+
   background-color: color(primary, dark);
   border: 6px solid color(secondary, dark);
   border-radius: 30px;
-  box-shadow: 2px 2px 4px 0 $gray-darkest-50;
+  box-shadow: 2px 2px 4px 0 $gray-jet-50;
   color: color(secondary, lightest);
   display: block;
   padding: $space-md;

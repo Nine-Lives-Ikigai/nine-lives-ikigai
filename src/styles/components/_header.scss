@@ -1,15 +1,19 @@
 @use '../utilities' as *;
+@use '../utilities/themes' as *;
 
 // Site header: a fixed brand bar with the logo, nav list and hamburger toggle.
 // Script-toggled, all set by Header.tsx: .fixed (hard-coded in the markup),
 // .header-container--slim (useSlimHeader, past 100px of scroll) and .show-nav
-// (the nav list's open state on narrow screens).
+// (the nav list's open state on narrow screens). The bar is a brand fill in
+// both themes, so it takes the dark theme's roles.
 .header-container {
+  @include theme-dark;
+
   position: fixed;
   top: -65px;
   background-color: color(primary, dark);
   border-bottom: 2px solid color(secondary, dark);
-  box-shadow: 0 2px 8px 0 $gray-darkest-80;
+  box-shadow: 0 2px 8px 0 $gray-jet-80;
   color: color(secondary, lightest);
   opacity: 0;
   overflow: hidden;
@@ -31,13 +35,13 @@
 
   .button--alt {
     background-color: color(secondary, dark);
-    border: 2px solid color(gray, lightest);
-    color: color(gray, lightest);
+    border: 2px solid color(gray, light);
+    color: color(gray, light);
 
     &:hover {
-      background-color: color(gray, lightest);
+      background-color: color(gray, light);
       border-color: color(secondary, lightest);
-      color: color(gray, darkest);
+      color: color(gray, jet);
     }
   }
 }
@@ -98,7 +102,7 @@
   position: relative;
   float: right;
   height: 24px;
-  margin: 20px $space-md;
+  margin: 20px $space-md 20px $space-sm;
   width: 28px;
 
   input[type='checkbox'] {
@@ -110,21 +114,13 @@
     width: 100%;
     z-index: 1;
 
-    &:checked + span {
-      background: transparent;
-    }
-
-    &:checked + span:before {
-      transform: rotate(-45deg) translate(-4px, 12px);
-    }
-
-    &:checked + span:after {
-      transform: rotate(45deg) translate(-1px, -8px);
-    }
+    &:checked + span { background: transparent; }
+    &:checked + span:before { transform: rotate(-45deg) translate(-4px, 12px); }
+    &:checked + span:after { transform: rotate(45deg) translate(-1px, -8px); }
 
     // The checkbox is transparent, so its focus ring shows on the icon.
     &:focus-visible + span {
-      outline: 2px solid color(gray, lightest);
+      outline: 2px solid theme(focus);
       outline-offset: 2px;
     }
   }
@@ -137,25 +133,20 @@
 .nav-icon {
   position: absolute;
   top: 9.5px;
-  background: color(gray, lightest);
+  background: color(gray, light);
   height: 5px;
   width: 100%;
 
   &:before,
   &:after {
     position: absolute;
-    background: color(gray, lightest);
+    background: color(gray, light);
     content: '';
     height: 5px;
     transition: $transition;
     width: 100%;
   }
 
-  &:before {
-    top: -9px;
-  }
-
-  &:after {
-    top: 9px;
-  }
+  &:before { top: -9px; }
+  &:after { top: 9px; }
 }

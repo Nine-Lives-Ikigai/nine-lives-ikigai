@@ -1,8 +1,10 @@
 @use '../utilities' as *;
+@use '../utilities/site-mixins' as *;
+@use '../utilities/themes' as *;
 
 // Cat photo gallery: the main image with prev and next buttons, a thumbnail
-// strip, and a full-screen lightbox. The active thumbnail state is a class set
-// by React state.
+// strip, and a full-screen lightbox. CatGallery.tsx sets
+// .thumbnail-button--active on the current thumbnail.
 .cat-gallery {
   display: flex;
   flex-direction: column;
@@ -68,14 +70,16 @@
 }
 
 .thumbnail-button--active {
-  border-color: color(secondary, mid);
+  border-color: theme(accent);
 }
 
-// Buttons
+// Buttons. They sit over a photo or the scrim, so they are a brand fill in
+// both themes.
 .gallery-button {
   @include icon-button;
+  @include theme-dark;
 
-  background-color: $gray-darkest-50;
+  background-color: $gray-jet-50;
   border-radius: 50%;
   color: color(secondary, light);
   font-size: 22px;
@@ -111,9 +115,11 @@
 
 // Lightbox
 .cat-gallery__lightbox {
+  @include theme-dark;
+
   position: fixed;
   align-items: center;
-  background: $gray-darkest-95;
+  background: $gray-jet-95;
   display: flex;
   inset: 0;
   justify-content: center;
@@ -144,7 +150,7 @@
   position: absolute;
   bottom: $space-md;
   left: 50%;
-  color: color(gray, lightest);
+  color: theme(text);
   margin: 0;
   transform: translateX(-50%);
 }

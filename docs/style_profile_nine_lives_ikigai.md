@@ -1,0 +1,232 @@
+# Style profile: nine-lives-ikigai
+
+Profile for `scss_style_guide.md` (§16). It holds every fact specific to nine-lives-ikigai (Vite, React 19 TSX). A rule in the core guide refers here; the core names no file, class, or value of this site. `scripts/check_styles.py --profile <this file>` reads the tables below and compares them to the code (15.7).
+
+*Last reviewed: 2026-12-03. Stack: Vite with Dart Sass (the `sass` package; installing it is enough for `.scss`, no Vite plugin: [Vite docs](https://vite.dev/guide/features)), module system (`@use`, `@forward`, `sass:map`), loaded through `src/styles/main.scss`, imported by `src/main.tsx`. Markup is React 19 TSX and `index.html`. Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
+
+---
+
+## 0.13 Code outside the styles
+
+Behavior of these is Unknown until read (0.13): `utils/*`, `hooks/*`.
+
+## 1.1 Layout
+
+```
+src/styles/
+├── main.scss                 entry: the only file that loads base/ and components/ partials
+├── utilities/
+│   ├── _index.scss           forwards functions, mixins, variables
+│   ├── _variables.scss       every token
+│   ├── _functions.scss       color(), theme()
+│   ├── _mixins.scss          breakpoint(), lift-on-hover
+│   ├── _site-mixins.scss     hover-highlight, icon-button, button-base
+│   ├── _themes.scss          emits the theme custom properties
+│   └── _helpers.scss         single-purpose utility classes
+├── base/
+│   ├── _app-root.scss        React mount point height
+│   ├── _base.scss            element defaults, page shell, focus, reduced motion
+│   └── _grid.scss            12-column flex grid
+└── components/
+    ├── _typography.scss  _flex.scss  _forms.scss
+    ├── _header.scss  _theme-toggle.scss  _footer.scss
+    └── _buttons.scss  _accordion.scss  _cards.scss  _filters.scss  _gallery.scss  _sections.scss
+```
+
+## 1.4 Reference site
+
+The reference site is the base site (`patrick-petrushonis`, profile `style_profile_base_site.md`). The `utilities/` and `base/` partials, except those marked below, are copies of its files. Each copy changes only where this repository needs it.
+
+| Partial | Relation to the base site |
+|---|---|
+| `utilities/_functions`, `_helpers`, `_index`, `_mixins` | identical |
+| `utilities/_variables` | differs: palette groups `secondary` (with tones `lightest`, `darkest`, `deep`); site role `accent`; `$gray-jet-*` tones, `$select-arrow-color`, `$radius-sm`, `$touch-target`, z-index tokens; no `$prose-*` tokens |
+| `utilities/_site-mixins` | new here |
+| `utilities/_themes` | identical |
+| `base/_base` | identical |
+| `base/_app-root` | new here |
+| `base/_grid` | identical |
+| `components/*` | this repository's own partials |
+| `main.scss` | differs: loads this repository's partials |
+| `_about`, `_projects`, `_prose` | base site only |
+
+The checker does not compare this table; 1.4.3 covers it.
+
+## 2.2 Token reference
+
+| Group | Tokens |
+|---|---|
+| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `secondary` (`lightest`, `light`, `mid`, `dark`, `darkest`, `deep`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Translucent tones | `$gray-jet-25`, `$gray-jet-50`, `$gray-jet-80`, `$gray-jet-95` |
+| Form | `$select-arrow-color`, `$radius-sm`, `$touch-target` |
+| Site roles | `$site-roles-light`, `$site-roles-dark` (`accent`) |
+| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Font | `$font-family` |
+| Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
+| Fixed-bar geometry | `$header-height` 66px, `$footer-height` 55px |
+| Motion | `$transition` (`all 0.3s ease-out`) |
+| Grid | `$grid-columns` 12, `$grid-gutter` |
+| Layering | `$header-container`, `$button-return-top`, `$lightbox-overlay`, `$lightbox-overlay-close` (z-index) |
+
+## 2.3 Derived values
+
+`$header-height` equals the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 2px border. On narrow screens the hamburger (24px) + 2 × 20px margins + the border gives the same 66px. The theme toggle is 42px tall with `$space-sm` margins. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
+
+The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is its minimum. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
+
+## 3.1 Brand elements
+
+`color()` applies to `.header-container`, `.footer-container`, anything inside them, the `.button--primary`, `.button--secondary`, `.button--gray` and `.button__return-top` fills, the form controls, `.service-card` (except `--alt`), `.xl-card`, `.section--primary`, `.section--dark`, the gallery buttons and the lightbox. Each of these elements, except the form controls, applies the dark theme's roles to its subtree with `@include theme-dark`, so `theme()` inside it resolves to dark values in both themes.
+
+## 3.2 Roles
+
+| Role | Purpose | Light | Dark |
+|---|---|---|---|
+| `surface` | Page background | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
+| `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `link` | Link text | primary-mild `#526a45` | primary-light `#a3b59a` |
+| `focus` | Focus outline | primary-mild `#526a45` | primary-light `#a3b59a` |
+| `border` | Structural lines | gray-mid `#5a6877` | gray-mid `#5a6877` |
+| `border-subtle` | Dividers, card and panel borders | gray-mild `#a9b2bc` | gray-dark `#434c56` |
+| `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `fill-strong` | Solid fills (unused here) | gray-jet `#21262b` | gray-mid `#5a6877` |
+| `accent` | Yellow text and borders on the page surface: buttons, labels, meta, quotes, accordion | secondary-deep `#6b5a00` | secondary-light `#ffd700` |
+
+## 3.4 Theme mechanics
+
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`).
+
+A scoped band (3.1) sets the dark roles with `@include theme-dark`; the mixin comes from `utilities/_themes.scss`.
+
+## 3.5 Contrast
+
+**3.5.1** Each role meets its threshold against `surface` in both themes:
+
+| Role | Required | Light | Dark |
+|---|---|---|---|
+| `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 5.33 | 13.58, 7.10, 7.00 |
+| `accent` | 4.5 | 6.06 | 10.87 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 5.33, 5.08, 13.58 | 7.00, 7.10, **2.67** |
+| `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
+
+Light text (`#f0f2f3`) on the brand fill `#678557` is 3.69:1; on the input fill `#526a45` it is 5.33:1. The brand fills are existing design; the checker reads roles only.
+
+Exempt role: dark `fill-strong` (2.67:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
+
+## 4.3 Image mixins
+
+None.
+
+## 5.4 Cascade order
+
+None. No rule wins by load order.
+
+## 7.1 Rows outside the grid
+
+None.
+
+## 7.2 Mount point
+
+The React mount point is `#root` in `index.html`; it carries the class `.app-root`, which has `height: 100%`. A style for `#root` goes on `.app-root` (5.1.2).
+
+## 8.1 Coupled sub-blocks
+
+None.
+
+## 8.2 Hover and transitions
+
+None.
+
+## 9.1 Heading exceptions
+
+None.
+
+## 9.2 Long-form content
+
+None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and §12.3 of this profile in the same change that first needs it.
+
+## 11.5 Control sizes
+
+The theme toggle is 42px; return-to-top, the gallery buttons and `.thumbnail-button` are `$touch-target` (44px) except the 72px thumbnails; `.button` is 42px.
+
+## 11.7 Status text
+
+None. No component conveys status.
+
+## 11.8 Expanding regions and tabs
+
+The nav list expands below `$small-screen` (`.show-nav`, set by `Header.tsx`). The accordion trigger sets `aria-expanded` (`AccordionItem.tsx`; styled by `.accordion-button[aria-expanded='true']`). The filter controls expand with `.filters__controls--open` (`Adopt.tsx`).
+
+## 12.1 Layout components and generated rule
+
+The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-section component is `PageSection` (`components/PageSection.tsx`), rendering `.section > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height. Class names in `index.html` count as markup uses.
+
+## 12.2 Script-affected selectors
+
+| Selector | Set by | On | Styled in |
+|---|---|---|---|
+| `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
+| `.fixed` | `Header.tsx` | `.header-container` | `_header.scss` |
+| `.header-container--slim` | `Header.tsx` (`useSlimHeader`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
+| `.show-nav` | `Header.tsx` | the nav `ul` | `_header.scss` |
+| `.is-visible` | `ScrollToTop.tsx` (`useScrollVisibility`, 100px) | `.button__return-top` | `_buttons.scss` |
+| `.button__chip--active` | `FilterGroup.tsx` | `.button__chip` | `_buttons.scss` |
+| `.filters__controls--open` | `Adopt.tsx` | `.filters__controls` | `_filters.scss` |
+| `.thumbnail-button--active` | `CatGallery.tsx` | `.thumbnail-button` | `_gallery.scss` |
+
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.show-nav`, `.button__chip--active`, `.filters__controls--open`, `.thumbnail-button--active`.
+
+## 12.3 Components and hooks
+
+| Partial | Classes | Appearance |
+|---|---|---|
+| `_typography` | element rules | Themed |
+| `_flex` | `.flex-content`, `.flex--tall`, `.flex--center`, `.flex--column-mobile` | Layout only |
+| `_forms` | `.form__honeypot` | Brand fills |
+| `_header` | `.header-container`, `.fixed`, `.button`, `.button--alt`, `.header-container--slim`, `.header-controls`, `.header-logo`, `.show-nav`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
+| `_theme-toggle` | `.theme-toggle`, `.header-container--slim`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
+| `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top`, `.is-visible`, `.button__chip`, `.button__chip--active` | Brand fills and text; themed chip |
+| `_accordion` | `.accordion-button`, `.accordion-button__icon`, `.accordion-button__content` | Themed |
+| `_cards` | `.flex-content`, `.card-grid`, `.cat-card`, `.cat-card__image`, `.cat-card__body`, `.cat-card__name`, `.cat-card__meta`, `.cat-card__description`, `.service-card`, `.service-card--alt`, `.service-card__number`, `.service-card__title`, `.service-card__description`, `.service-card__button`, `.xl-card`, `.xl-card__title` | Themed; service and xl cards brand |
+| `_filters` | `.filters__bar`, `.filters__controls`, `.filters__controls--open` | Layout only |
+| `_gallery` | `.cat-gallery`, `.cat-gallery__main`, `.cat-gallery__image`, `.cat-gallery__thumbnails`, `.thumbnail-button`, `.thumbnail-button--active`, `.gallery-button`, `.gallery-button--prev`, `.gallery-button--next`, `.gallery-button--lightbox-close`, `.cat-gallery__lightbox`, `.cat-gallery__lightbox-image`, `.cat-gallery__lightbox-counter` | Themed; buttons and lightbox brand |
+| `_sections` | `.section`, `.section--hero`, `.section--hero-small`, `.section--primary`, `.section--dark`, `.section__title`, `.section__label`, `.section__body`, `.cat-card__description`, `.section__content`, `.section__quote`, `.section__cite`, `.section__embed-frame` | Themed; `--primary` and `--dark` bands brand |
+| `_site-mixins` | `.center`, `.full` | None |
+| `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
+| `_base` | element rules, `.main-container`, `.main-content` | Themed |
+| `_app-root` | `.app-root` | Layout only |
+| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
+
+Markup hooks with no rule: `.cat-card__cta`, `.cat-detail__meta`, `.section__group`, `.section__group-title`, `.section__hero`, `.section__hero--page`, `.section__item`.
+
+## 12.4 Runtime class names
+
+Applies (React). Classes are set with `className`. `PageSection` uses complete strings per variant. `CtaButton`, `FilterGroup`, `AccordionItem` and the nav links in `Header.tsx` build a class name from a template or from `data.json` variants (`button--primary`, `button--secondary`, `button--gray`, `service-card--alt`); the checker does not resolve those, so each is reported as unused (4.1.4) until a complete string carries it.
+
+## 15.9 Checker settings
+
+| Key | Value |
+|---|---|
+| `stack` | React 19 TSX; Vite; Dart Sass |
+| `markup extensions` | `.tsx`, `.ts`, `.html` |
+| `markup roots` | `.`, `../index.html` |
+| `theme key files` | `../index.html`, `utils/theme.ts` |
+| `exempt roles` | `dark:fill-strong` |
+| `!important files` | `base/_base.scss`, `utilities/_helpers.scss` |
+
+`theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
+
+
+---
+
+# References
+
+- Vite CSS and Sass: <https://vite.dev/guide/features>
+- Sass interpolation, including custom property values: <https://sass-lang.com/documentation/interpolation/>
+- Sass math module: <https://sass-lang.com/documentation//modules/math>
+- CSS Color Adjustment Module Level 1 (`color-scheme`): <https://www.w3.org/TR/css-color-adjust-1/>
+- WCAG 1.4.3 Contrast (Minimum): <https://w3c.github.io/wcag/understanding/contrast-minimum.html>
+- WCAG 1.4.11 Non-text Contrast: <https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html>
+- Sass mixed declarations (`mixed-decls`): <https://sass-lang.com/d/mixed-decls>

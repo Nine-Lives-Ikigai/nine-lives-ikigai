@@ -1,4 +1,5 @@
 @use '../utilities' as *;
+@use '../utilities/themes' as *;
 
 // Page sections: the padded band, its content wrapper, and the text styles
 // used inside it.
@@ -29,7 +30,13 @@
   }
 }
 
-// Alternative sections
+// Alternative sections. Both are dark bands in both themes, so they take the
+// dark theme's roles.
+.section--primary,
+.section--dark {
+  @include theme-dark;
+}
+
 .section--primary {
   background-color: color(primary, dark);
 
@@ -41,14 +48,14 @@
   .section__body,
   .cat-card__description,
   a {
-    color: color(gray, lightest);
+    color: theme(text);
   }
 }
 
 .section--dark {
-  background-color: color(gray, darkest);
+  background-color: color(gray, jet);
   border-top: 2px solid color(secondary, darkest);
-  box-shadow: 0 2px 8px $shade-25 inset;
+  box-shadow: 0 2px 8px $gray-jet-25 inset;
 }
 
 // Section content
@@ -67,7 +74,7 @@
 }
 
 .section__label {
-  color: color(secondary, mid);
+  color: theme(accent);
   font-weight: 700;
   letter-spacing: 1px;
   margin: $space-sm 0 0;
@@ -79,7 +86,7 @@
 }
 
 .section__body {
-  color: color(gray, light);
+  color: theme(text-muted);
   line-height: 1.6;
   margin: $space-sm auto;
   max-width: 600px;
@@ -99,7 +106,7 @@
   max-width: 800px;
 
   p {
-    color: color(secondary, mid);
+    color: theme(accent);
     font-size: 20px;
     margin: 0;
 
@@ -110,7 +117,7 @@
 }
 
 .section__cite {
-  color: color(gray, lightest);
+  color: theme(text);
   display: block;
   font-size: 16px;
   font-style: italic;

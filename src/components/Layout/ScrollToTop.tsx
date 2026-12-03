@@ -1,9 +1,9 @@
-// src/components/Layout/ScrollToTop.tsx
-import { useScrollVisibility } from '../../utils/scroll';
 import type { MouseEvent } from 'react';
-import { smoothScrollTo } from '../../utils/scroll';
 
-const ScrollToTop = ({ pageRef: _pageRef }: { pageRef?: string }) => {
+import { smoothScrollTo, useScrollVisibility } from '../../utils/scroll';
+
+// Return-to-top circle. .is-visible is set past 100px of scroll.
+const ScrollToTop = () => {
   const isVisible = useScrollVisibility(100);
 
   const handleClick = (e: MouseEvent) => {
@@ -12,12 +12,8 @@ const ScrollToTop = ({ pageRef: _pageRef }: { pageRef?: string }) => {
   };
 
   return (
-    <a 
-      className="button button__return-top"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        visibility: isVisible ? 'visible' : 'hidden'
-      }}
+    <a
+      className={isVisible ? 'button button__return-top is-visible' : 'button button__return-top'}
       href="#section-top"
       onClick={handleClick}
     >

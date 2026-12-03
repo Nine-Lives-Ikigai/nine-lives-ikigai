@@ -24,7 +24,6 @@ const Donate = ({ data }: DonateProps) => {
           src={embed.src}
           title={embed.title}
           className="section__embed-frame"
-          style={{ height: embed.height }}
           loading="lazy"
           allowFullScreen
         />

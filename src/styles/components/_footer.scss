@@ -1,13 +1,17 @@
 @use '../utilities' as *;
+@use '../utilities/themes' as *;
 
-// Site footer: a brand bar with the signature and the social icon list.
+// Site footer: a brand bar with the signature and the social icon list. The
+// bar is a brand fill in both themes, so it takes the dark theme's roles.
 .footer-container {
+  @include theme-dark;
+
   position: absolute;
   bottom: 0;
   left: 0;
   background-color: color(primary, dark);
   border-top: 2px solid color(secondary, dark);
-  box-shadow: 0 2px 4px 0 $gray-darkest-80 inset;
+  box-shadow: 0 2px 4px 0 $gray-jet-80 inset;
   min-height: $footer-height;
   padding: $space-sm 0;
   width: 100%;
@@ -44,27 +48,13 @@
   height: auto;
   line-height: $footer-height;
   list-style: none;
+  margin: 0;
   padding: 0 $space-sm;
   width: auto;
 
   .social-icon {
     float: left;
     padding: 0 8px;
-  }
-}
-
-.social-icon__container {
-  margin: 0;
-
-  @include breakpoint($small-screen) {
-    line-height: 32px;
-    padding: 0;
-    text-align: center;
-
-    .social-icon {
-      display: inline-block;
-      float: none;
-    }
   }
 
   .social-icon a {
@@ -82,5 +72,16 @@
     fill: currentColor;
     height: 20px;
     width: 20px;
+  }
+
+  @include breakpoint($small-screen) {
+    line-height: 32px;
+    padding: 0;
+    text-align: center;
+
+    .social-icon {
+      display: inline-block;
+      float: none;
+    }
   }
 }

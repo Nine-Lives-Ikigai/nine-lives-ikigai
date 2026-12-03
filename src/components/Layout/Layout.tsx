@@ -1,18 +1,14 @@
-import { useEffect, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import type { ReactNode } from 'react';
+
+import { useElementHeight } from '../../hooks/useElementHeight';
 import { useHashNavigation, useResetScrollOnNavigate } from '../../utils/scroll';
-import { useLayoutStyles } from '../../utils/layout';
-import ScrollToTop from './ScrollToTop';
-import Header from './Header';
 import Footer from './Footer';
+import Header from './Header';
+import ScrollToTop from './ScrollToTop';
 
 const Layout = ({ children, pagename = 'Home' }: { children?: ReactNode; pagename?: string }) => {
-  const location = useLocation();
-  const {mainContent} = useLayoutStyles();
-  
-  // Equivalent to pageRef logic - determine if we're on home page
-  const isHomePage = location.pathname === '/';
-  const pageRef = isHomePage ? '' : '/';
+  const [footerRef, footerHeight] = useElementHeight<HTMLDivElement>();
 
   // Reset to the top on every route change
   useResetScrollOnNavigate();
@@ -21,21 +17,31 @@ const Layout = ({ children, pagename = 'Home' }: { children?: ReactNode; pagenam
   useHashNavigation();
 
   useEffect(() => {
-    // Set page title
     document.title = `Nine Lives Ikigai - ${pagename}`;
   }, [pagename]);
 
   return (
     <>
-      <div id="section-top" className="main-content" style={mainContent}>
-        <Header />
-        
-        {children}
+      {/* .main-container is position: relative, which the footer's
+          position: absolute; bottom: 0 resolves against. */}
+      <div className="main-container">
+        <div id="section-top" className="main-content">
+          <Header />
 
-        <ScrollToTop pageRef={pageRef} />
+          {children}
 
-        <Footer />
+          <ScrollToTop />
+
+          <Footer ref={footerRef} />
+        </div>
       </div>
+
+      {/* The footer is out of normal flow, so this rule reserves its measured
+          height below the content. It is a stylesheet rule, not an inline
+          style on #section-top. */}
+      {footerHeight > 0 && (
+        <style id="footer-padding-style">{`#section-top { padding-bottom: ${footerHeight}px; }`}</style>
+      )}
     </>
   );
 };

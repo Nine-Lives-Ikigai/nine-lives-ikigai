@@ -1,43 +1,57 @@
 @use 'sass:color';
 @use 'sass:map';
 
-// Palette: read tones through color(group, tone), never directly.
+// Brand palette. Theme roles (surface, text, border, ...) map these
+// tokens to light and dark values in _themes.scss. `primary` is green and
+// `secondary` is yellow; `secondary` `deep` is the dark yellow that stays
+// readable as text on the light surface.
 $color-map: (
   primary: (
-    lightest: #d1dacc,
     light: #a3b59a,
+    mild: #526a45,
     mid: #80a06f,
-    dark: #678557,
-    darkest: #526a45
+    dark: #678557
   ),
   secondary: (
     lightest: #ffe34c,
     light: #ffd700,
     mid: #e5c100,
     dark: #ccac00,
-    darkest: #a38900
+    darkest: #a38900,
+    deep: #6b5a00
   ),
   gray: (
-    lightest: #f0f2f3,
-    light: #a9b2bc,
-    mid: #708090,
+    light: #f0f2f3,
+    mild: #a9b2bc,
+    mid: #5a6877,
     dark: #434c56,
-    darkest: #21262b
+    jet: #21262b
   )
 );
 
-// Translucent tones for shadows, scrims and overlays: gray-darkest at 50%,
-// 80% and 95% opacity, and a black shade at 25%.
-$gray-darkest-50: color.change(map.get(map.get($color-map, gray), darkest), $alpha: 0.5);
-$gray-darkest-80: color.change(map.get(map.get($color-map, gray), darkest), $alpha: 0.8);
-$gray-darkest-95: color.change(map.get(map.get($color-map, gray), darkest), $alpha: 0.95);
-$shade-25: color.change(#000, $alpha: 0.25);
+// Translucent tones for shadows, scrims and overlays: gray-jet at 25%, 50%,
+// 80% and 95% opacity.
+$gray-jet-25: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.25);
+$gray-jet-50: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
+$gray-jet-80: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.8);
+$gray-jet-95: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.95);
 
-// Select arrow fill: gray-lightest, URL-encoded. An SVG data URI cannot call
+// Select arrow fill: gray-light, URL-encoded. An SVG data URI cannot call
 // color(), so this value matches that tone by hand.
 $select-arrow-color: '%23f0f2f3';
 
-// Breakpoints (minimum widths)
+// Site roles: theme roles beyond the core nine, one `role group tone`
+// entry each. _themes.scss emits a custom property per entry in both themes.
+// A single entry needs the trailing comma; without it Sass reads the three
+// words as three entries.
+$site-roles-light: (
+  accent secondary deep,
+);
+$site-roles-dark: (
+  accent secondary light,
+);
+
+// Media query lower bounds (mobile first)
 $small-screen: 768px;
 $medium-screen: 1024px;
 $large-screen: 1366px;
@@ -45,7 +59,7 @@ $large-screen: 1366px;
 // Font
 $font-family: 'Oxygen', sans-serif;
 
-// Spacing steps
+// Spacing scale
 $space-xs: 5.5px;
 $space-sm: 11px;
 $space-md: 22px;
@@ -54,6 +68,10 @@ $space-lg: 44px;
 // Controls and bars
 $radius-sm: 5px;
 $touch-target: 44px;
+
+// Fixed-bar geometry. The header is 66px tall (42px button + 2 × 11px
+// margins + the 2px border); the footer is 55px at its minimum.
+$header-height: 66px;
 $footer-height: 55px;
 
 // Motion
@@ -61,6 +79,7 @@ $transition: all 0.3s ease-out;
 
 // Grid
 $grid-columns: 12;
+$grid-gutter: $space-md;
 
 // Vertical indices
 $header-container: 1010;
