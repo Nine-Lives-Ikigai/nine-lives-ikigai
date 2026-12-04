@@ -54,7 +54,7 @@
 
   .social-icon {
     float: left;
-    padding: 0 8px;
+    padding: 0 16px 0 0;
   }
 
   .social-icon a {
@@ -82,6 +82,7 @@
     .social-icon {
       display: inline-block;
       float: none;
+      padding: 0 8px;
     }
   }
 }
