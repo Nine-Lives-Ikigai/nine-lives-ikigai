@@ -10,6 +10,39 @@ Profile for `scss_style_guide.md` (§16). It holds every fact specific to nine-l
 
 Behavior of these is Unknown until read (0.13): `utils/*`, `hooks/*`.
 
+## 0.18 Layout audit
+
+Routes `layout_audit.py` opens, at 375px, 768px, 1024px, 1280px and at each `$…-screen` value and one pixel less.
+
+| Route | Note |
+|---|---|
+| `/` | Home page |
+| `/adopt` | Adopt page |
+| `/donate` | Donate page |
+
+## 0.18 Layout audit exceptions
+
+Intended, approved differences from the original build. A row ending in `@LOW-HIGH` covers only those widths, inclusive.
+
+| Item | Reason |
+|---|---|
+| `bar li "Adopt" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar a "Adopt" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar li "Foster" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar a "Foster" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar li "Donate" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar a "Donate" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar li "Services" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar a "Services" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar li "Who We Are" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar a "Who We Are" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar li "Contact" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `bar a "Contact" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `#header { rows } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
+| `#fixed-top { covered } @768-768` | The original header covered the first text at 768px; the collapsed menu does not. |
+| `#fixed-top { bottom } @768-1129` | The collapsed menu has a different bar height from the original's wrapped navigation; requested by the person (2026-12-04). |
+| `* { font-family }` | `$font-family` is `sans-serif`; the original named Oxygen first, loaded no font file and rendered sans-serif. |
+
 ## 1.1 Layout
 
 ```
@@ -166,7 +199,7 @@ The nav list expands below `$nav-screen` (1130px: the buttons wrap to two or mor
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-section component is `PageSection` (`components/PageSection.tsx`), rendering `.section > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height (the bottom padding of `#section-top`) and the measured header height (the custom property `--header-offset`, which `_header.scss` turns into top padding below `$small-screen`). Class names in `index.html` count as markup uses.
+The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-section component is `PageSection` (`components/PageSection.tsx`), rendering `.section > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height (the bottom padding of `#section-top`). Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
@@ -190,7 +223,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.sho
 | `_typography` | element rules | Themed |
 | `_flex` | `.flex-content`, `.flex--tall`, `.flex--center`, `.flex--column-mobile` | Layout only |
 | `_forms` | `.form__honeypot` | Brand fills |
-| `_header` | `.main-content`, `.header-container`, `.fixed`, `.button`, `.button--alt`, `.header-container--slim`, `.header-controls`, `.header-logo`, `.show-nav`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
+| `_header` | `.header-container`, `.fixed`, `.button`, `.button--alt`, `.header-container--slim`, `.header-controls`, `.header-logo`, `.show-nav`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.header-container--slim`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top`, `.is-visible`, `.button__chip`, `.button__chip--active` | Brand fills and text; themed chip |

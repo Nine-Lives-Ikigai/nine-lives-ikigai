@@ -9,7 +9,6 @@ import ScrollToTop from './ScrollToTop';
 
 const Layout = ({ children, pagename = 'Home' }: { children?: ReactNode; pagename?: string }) => {
   const [footerRef, footerHeight] = useElementHeight<HTMLDivElement>();
-  const [headerRef, headerHeight] = useElementHeight<HTMLDivElement>();
 
   // Reset to the top on every route change
   useResetScrollOnNavigate();
@@ -27,7 +26,7 @@ const Layout = ({ children, pagename = 'Home' }: { children?: ReactNode; pagenam
           position: absolute; bottom: 0 resolves against. */}
       <div className="main-container">
         <div id="section-top" className="main-content">
-          <Header ref={headerRef} />
+          <Header />
 
           {children}
 
@@ -38,12 +37,10 @@ const Layout = ({ children, pagename = 'Home' }: { children?: ReactNode; pagenam
       </div>
 
       {/* The footer is out of normal flow, so this rule reserves its measured
-          height below the content. The header is fixed, so it also publishes
-          its measured height as --header-offset, which _header.scss turns into
-          top padding below $small-screen. It is a stylesheet rule, not an
+          content height below the content. It is a stylesheet rule, not an
           inline style on #section-top. */}
       {footerHeight > 0 && (
-        <style id="footer-padding-style">{`#section-top { --header-offset: ${headerHeight}px; padding-bottom: ${footerHeight}px; }`}</style>
+        <style id="footer-padding-style">{`#section-top { padding-bottom: ${footerHeight}px; }`}</style>
       )}
     </>
   );

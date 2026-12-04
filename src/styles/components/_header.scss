@@ -151,13 +151,3 @@
   &:after { top: 9px; }
 }
 
-// The header is fixed, so it covers the top of the page. Below $small-screen
-// the content starts under it: --header-offset is the header's measured
-// height, set on #section-top by Layout.tsx.
-.main-content {
-  padding-top: var(--header-offset, 0);
-
-  @include breakpoint($small-screen) {
-    padding-top: 0;
-  }
-}

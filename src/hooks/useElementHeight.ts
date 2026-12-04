@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-// The rendered height of the element the returned ref is attached to,
-// updated whenever the element resizes.
+// The content height (padding excluded) of the element the returned ref is
+// attached to, updated whenever the element resizes.
 export function useElementHeight<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [height, setHeight] = useState(0);
@@ -9,9 +9,7 @@ export function useElementHeight<T extends HTMLElement>() {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const update = () => setHeight(element.offsetHeight);
-    update();
-    const observer = new ResizeObserver(update);
+    const observer = new ResizeObserver(([entry]) => setHeight(entry.contentRect.height));
     observer.observe(element);
     return () => observer.disconnect();
   }, []);

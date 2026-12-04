@@ -37,6 +37,24 @@ h6 {
   text-shadow: 2px 2px 4px $gray-jet-80;
 }
 
+// Headings carry their margin above and none below; this overrides the margin
+// the shared base sets.
+h1 {
+  margin: $space-md auto 0;
+
+  @include breakpoint($small-screen) {
+    margin: $space-lg auto 0;
+  }
+}
+
+h2 {
+  margin: $space-sm auto 0;
+
+  @include breakpoint($small-screen) {
+    margin: $space-md auto 0;
+  }
+}
+
 p,
 a,
 span,

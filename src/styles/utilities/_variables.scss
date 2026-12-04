@@ -80,7 +80,8 @@ $large-screen: 1366px;
 $nav-screen: 1130px;
 
 // Font
-$font-family: 'Oxygen', sans-serif;
+// Font stack of the page. A brand font is named first and imported in src/main.tsx.
+$font-family: sans-serif;
 
 // Spacing scale
 $space-xs: 5.5px;
