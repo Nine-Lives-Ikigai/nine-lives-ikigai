@@ -60,7 +60,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Translucent tones | `$gray-jet-50`, `$gray-jet-80`, `$gray-jet-95`, `$shade-25` |
 | Form | `$select-arrow-color`, `$radius-sm`, `$touch-target` |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (`accent`, `accent-bright`, `accent-deep`, `accent-lightest`, `focus-ring`, `link-text`) |
-| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` 1130px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$footer-height` 55px |
@@ -70,7 +70,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. The header is 66px tall: the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 2px border. On narrow screens the hamburger (24px) + 2 × 20px margins + the border gives the same 66px. The theme toggle is 42px tall with `$space-sm` margins. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
+`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. The header is 66px tall: the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 2px border. Below `$nav-screen` the hamburger (24px) + 2 × 20px margins + the border gives the same 66px. The theme toggle is 42px tall with `$space-sm` margins. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
 
 The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is its minimum. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
 
@@ -162,11 +162,11 @@ None. No component conveys status.
 
 ## 11.8 Expanding regions and tabs
 
-The nav list expands below `$small-screen` (`.show-nav`, set by `Header.tsx`). The accordion trigger sets `aria-expanded` (`AccordionItem.tsx`; styled by `.accordion-button[aria-expanded='true']`). The filter controls expand with `.filters__controls--open` (`Adopt.tsx`).
+The nav list expands below `$nav-screen` (1130px: the buttons wrap to two or more rows between 768px and there, measured by the person) (`.show-nav`, set by `Header.tsx`). The accordion trigger sets `aria-expanded` (`AccordionItem.tsx`; styled by `.accordion-button[aria-expanded='true']`). The filter controls expand with `.filters__controls--open` (`Adopt.tsx`).
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-section component is `PageSection` (`components/PageSection.tsx`), rendering `.section > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height. Class names in `index.html` count as markup uses.
+The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-section component is `PageSection` (`components/PageSection.tsx`), rendering `.section > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height (the bottom padding of `#section-top`) and the measured header height (the custom property `--header-offset`, which `_header.scss` turns into top padding below `$small-screen`). Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
@@ -190,7 +190,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.sho
 | `_typography` | element rules | Themed |
 | `_flex` | `.flex-content`, `.flex--tall`, `.flex--center`, `.flex--column-mobile` | Layout only |
 | `_forms` | `.form__honeypot` | Brand fills |
-| `_header` | `.header-container`, `.fixed`, `.button`, `.button--alt`, `.header-container--slim`, `.header-controls`, `.header-logo`, `.show-nav`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
+| `_header` | `.main-content`, `.header-container`, `.fixed`, `.button`, `.button--alt`, `.header-container--slim`, `.header-controls`, `.header-logo`, `.show-nav`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.header-container--slim`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top`, `.is-visible`, `.button__chip`, `.button__chip--active` | Brand fills and text; themed chip |

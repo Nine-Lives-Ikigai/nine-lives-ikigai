@@ -75,6 +75,10 @@ $small-screen: 768px;
 $medium-screen: 1024px;
 $large-screen: 1366px;
 
+// The collapsed (hamburger) menu applies below this width. The nav buttons
+// wrap to two or more rows between $small-screen and here.
+$nav-screen: 1130px;
+
 // Font
 $font-family: 'Oxygen', sans-serif;
 

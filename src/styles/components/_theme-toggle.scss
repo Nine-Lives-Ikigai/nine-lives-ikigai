@@ -4,7 +4,7 @@
 // $space-sm margins matches .button (16px line-height + 2 × $space-sm padding
 // + 2 × 2px border), so the 66px bar holds at every width.
 // Script-toggled: .header-container--slim (Header.tsx) shrinks the vertical
-// margins above $small-screen; [data-theme] on <html> (index.html,
+// margins above $nav-screen; [data-theme] on <html> (index.html,
 // ThemeToggle.tsx) selects which icon shows.
 .theme-toggle {
   align-items: center;
@@ -24,13 +24,13 @@
 
   &:hover { background-color: color(primary, mid); }
 
-  @include breakpoint($small-screen) {
+  @include breakpoint($nav-screen) {
     margin-right: $space-md;
   }
 }
 
 .header-container--slim .theme-toggle {
-  @include breakpoint($small-screen) {
+  @include breakpoint($nav-screen) {
     margin-bottom: 6px;
     margin-top: 6px;
   }

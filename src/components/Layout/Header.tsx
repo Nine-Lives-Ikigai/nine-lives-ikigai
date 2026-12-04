@@ -1,11 +1,11 @@
-import { useState, type MouseEvent, type ChangeEvent } from 'react';
+import { useState, type MouseEvent, type ChangeEvent, type Ref } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { headerData } from '../../utils/data';
 import { smoothScrollTo, scrollToTop, useSlimHeader } from '../../utils/scroll';
 import { THEME_TOGGLE } from '../../utils/theme';
 import { ThemeToggle } from '../ThemeToggle';
 
-const Header = () => {
+const Header = ({ ref }: { ref?: Ref<HTMLDivElement> }) => {
   const { brand, navToggle, links } = headerData;
   const [isNavOpen, setIsNavOpen] = useState(false);
   const location = useLocation();
@@ -43,7 +43,7 @@ const Header = () => {
   };
 
   return (
-    <div className={`header-container fixed${isSlim ? ' header-container--slim' : ''}`}>
+    <div className={`header-container fixed${isSlim ? ' header-container--slim' : ''}`} ref={ref}>
       <div className="header-controls">
         <div className="header-logo">
           {isHomePage ? (
