@@ -38,12 +38,12 @@
 }
 
 .button--gray {
-  background-color: color(gray, dark);
+  background-color: $gray-jet-50;
   border-color: color(gray, mild);
   color: color(gray, light);
 
   @include hover-highlight {
-    background-color: color(gray, mid);
+    background-color: color(slate, mid);
   }
 }
 
@@ -97,7 +97,7 @@
 // so an active chip keeps its fill and text on hover.
 .button__chip {
   background-color: transparent;
-  border: 2px solid theme(accent);
+  border: 2px solid theme(accent-deep);
   border-radius: $radius-sm;
   cursor: pointer;
   font-size: 14px;
@@ -112,8 +112,8 @@
   }
 
   &.button__chip--active {
-    background-color: theme(accent);
-    color: theme(surface);
+    background-color: color(secondary, lightest);
+    color: color(gray, dark);
   }
 
   @include breakpoint($small-screen) {

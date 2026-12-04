@@ -40,7 +40,7 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 | Partial | Relation to the base site |
 |---|---|
 | `utilities/_functions`, `_helpers`, `_index`, `_mixins` | identical |
-| `utilities/_variables` | differs: palette groups `secondary` (with tones `lightest`, `darkest`, `deep`); site role `accent`; `$gray-jet-*` tones, `$select-arrow-color`, `$radius-sm`, `$touch-target`, z-index tokens; no `$prose-*` tokens |
+| `utilities/_variables` | differs: palette groups `secondary` (with tones `lightest`, `darkest`, `deep`), `slate`, `mono`; site roles `accent`, `accent-bright`, `accent-deep`, `accent-lightest`, `focus-ring`, `link-text`; `$gray-jet-*` and `$shade-25` tones, `$select-arrow-color`, `$radius-sm`, `$touch-target`, z-index tokens; no `$prose-*` tokens |
 | `utilities/_site-mixins` | new here |
 | `utilities/_themes` | identical |
 | `base/_base` | identical |
@@ -56,21 +56,21 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `secondary` (`lightest`, `light`, `mid`, `dark`, `darkest`, `deep`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
-| Translucent tones | `$gray-jet-25`, `$gray-jet-50`, `$gray-jet-80`, `$gray-jet-95` |
+| Palette | `$color-map`: `primary` (`lightest`, `light`, `mild`, `mid`, `dark`), `secondary` (`lightest`, `light`, `mid`, `dark`, `darkest`, `deep`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `slate` (`mid`), `mono` (`ink`) |
+| Translucent tones | `$gray-jet-50`, `$gray-jet-80`, `$gray-jet-95`, `$shade-25` |
 | Form | `$select-arrow-color`, `$radius-sm`, `$touch-target` |
-| Site roles | `$site-roles-light`, `$site-roles-dark` (`accent`) |
+| Site roles | `$site-roles-light`, `$site-roles-dark` (`accent`, `accent-bright`, `accent-deep`, `accent-lightest`, `focus-ring`, `link-text`) |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 66px, `$footer-height` 55px |
+| Fixed-bar geometry | `$header-height` 0, `$footer-height` 55px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
 | Layering | `$header-container`, `$button-return-top`, `$lightbox-overlay`, `$lightbox-overlay-close` (z-index) |
 
 ## 2.3 Derived values
 
-`$header-height` equals the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 2px border. On narrow screens the hamburger (24px) + 2 × 20px margins + the border gives the same 66px. The theme toggle is 42px tall with `$space-sm` margins. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
+`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. The header is 66px tall: the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 2px border. On narrow screens the hamburger (24px) + 2 × 20px margins + the border gives the same 66px. The theme toggle is 42px tall with `$space-sm` margins. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
 
 The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is its minimum. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
 
@@ -91,7 +91,12 @@ The footer height reserved below the content is measured at runtime by `useEleme
 | `border-subtle` | Dividers, card and panel borders | gray-mild `#a9b2bc` | gray-dark `#434c56` |
 | `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
 | `fill-strong` | Solid fills (unused here) | gray-jet `#21262b` | gray-mid `#5a6877` |
-| `accent` | Yellow text and borders on the page surface: buttons, labels, meta, quotes, accordion | secondary-deep `#6b5a00` | secondary-light `#ffd700` |
+| `accent` | Yellow text and borders on the page surface: labels, meta, quotes, button borders, accordion text | secondary-deep `#6b5a00` | secondary-mid `#e5c100` |
+| `accent-bright` | Button text and the open accordion item | secondary-deep `#6b5a00` | secondary-light `#ffd700` |
+| `accent-deep` | Accordion trigger and filter chip border | secondary-deep `#6b5a00` | secondary-dark `#ccac00` |
+| `accent-lightest` | Alternate service card number and title | secondary-deep `#6b5a00` | secondary-lightest `#ffe34c` |
+| `focus-ring` | Focus outline on every control | primary-mild `#526a45` | gray-light `#f0f2f3` |
+| `link-text` | Link text | primary-mild `#526a45` | primary-lightest `#d1dacc` |
 
 ## 3.4 Theme mechanics
 
@@ -106,8 +111,9 @@ A scoped band (3.1) sets the dark roles with `@include theme-dark`; the mixin co
 | Role | Required | Light | Dark |
 |---|---|---|---|
 | `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 5.33 | 13.58, 7.10, 7.00 |
-| `accent` | 4.5 | 6.06 | 10.87 |
-| `focus`, `border-strong`, `fill-strong` | 3 | 5.33, 5.08, 13.58 | 7.00, 7.10, **2.67** |
+| `accent`, `accent-bright`, `accent-deep`, `accent-lightest` | 4.5 | 6.06, 6.06, 6.06, 6.06 | 8.69, 10.87, 6.88, 11.87 |
+| `link-text` | 4.5 | 5.33 | 10.61 |
+| `focus`, `focus-ring`, `border-strong`, `fill-strong` | 3 | 5.33, 5.33, 5.08, 13.58 | 7.00, 13.58, 7.10, **2.67** |
 | `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
 Light text (`#f0f2f3`) on the brand fill `#678557` is 3.69:1; on the input fill `#526a45` it is 5.33:1. The brand fills are existing design; the checker reads roles only.
@@ -214,6 +220,7 @@ Applies (React). Classes are set with `className`. `PageSection` uses complete s
 | `markup roots` | `.`, `../index.html` |
 | `theme key files` | `../index.html`, `utils/theme.ts` |
 | `exempt roles` | `dark:fill-strong` |
+| `text-shadow files` | `components/_typography.scss` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss` |
 
 `theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.

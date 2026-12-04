@@ -5,7 +5,7 @@
 .accordion-button {
   align-items: center;
   background-color: transparent;
-  color: theme(accent);
+  color: theme(accent-deep);
   display: flex;
   justify-content: space-between;
   padding: $space-md $space-sm;
@@ -13,17 +13,17 @@
   width: 100%;
 
   &[aria-expanded='true'] {
-    border-color: theme(text);
-    color: theme(text);
+    border-color: theme(accent-bright);
+    color: theme(accent-bright);
 
     .accordion-button__icon {
-      color: theme(text);
+      color: theme(accent-bright);
     }
   }
 }
 
 .accordion-button__icon {
-  color: theme(accent);
+  color: theme(accent-deep);
   flex-shrink: 0;
   font-size: 22px;
   line-height: 1;

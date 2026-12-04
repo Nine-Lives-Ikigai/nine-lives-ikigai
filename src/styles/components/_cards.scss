@@ -87,11 +87,11 @@
 
   .service-card__number,
   .service-card__title {
-    color: theme(accent);
+    color: theme(accent-lightest);
   }
 
   .service-card__description {
-    color: theme(text-muted);
+    color: theme(accent);
   }
 }
 

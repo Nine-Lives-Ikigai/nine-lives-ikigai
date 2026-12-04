@@ -7,6 +7,7 @@
 // readable as text on the light surface.
 $color-map: (
   primary: (
+    lightest: #d1dacc,
     light: #a3b59a,
     mild: #526a45,
     mid: #80a06f,
@@ -26,12 +27,20 @@ $color-map: (
     mid: #5a6877,
     dark: #434c56,
     jet: #21262b
+  ),
+  // The original gray tone `mid`; the role tone `gray` `mid` is darker so text
+  // passes contrast on the light surface.
+  slate: (
+    mid: #708090
+  ),
+  mono: (
+    ink: #000
   )
 );
 
-// Translucent tones for shadows, scrims and overlays: gray-jet at 25%, 50%,
-// 80% and 95% opacity.
-$gray-jet-25: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.25);
+// Translucent tones for shadows, scrims and overlays: gray-jet at 50%, 80% and
+// 95% opacity, and mono-ink at 25%.
+$shade-25: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.25);
 $gray-jet-50: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
 $gray-jet-80: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.8);
 $gray-jet-95: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.95);
@@ -46,9 +55,19 @@ $select-arrow-color: '%23f0f2f3';
 // words as three entries.
 $site-roles-light: (
   accent secondary deep,
+  accent-bright secondary deep,
+  accent-deep secondary deep,
+  accent-lightest secondary deep,
+  focus-ring primary mild,
+  link-text primary mild
 );
 $site-roles-dark: (
-  accent secondary light,
+  accent secondary mid,
+  accent-bright secondary light,
+  accent-deep secondary dark,
+  accent-lightest secondary lightest,
+  focus-ring gray light,
+  link-text primary lightest
 );
 
 // Media query lower bounds (mobile first)
@@ -70,8 +89,9 @@ $radius-sm: 5px;
 $touch-target: 44px;
 
 // Fixed-bar geometry. The header is 66px tall (42px button + 2 × 11px
-// margins + the 2px border); the footer is 55px at its minimum.
-$header-height: 66px;
+// margins + the 2px border); the footer is 55px at its minimum. The header is
+// fixed, so $header-height is 0: the shared page shell reserves no top padding.
+$header-height: 0;
 $footer-height: 55px;
 
 // Motion
