@@ -19,6 +19,12 @@ Routes `layout_audit.py` opens, at 375px, 768px, 1024px, 1280px and at each `$â€
 | `/` | Home page |
 | `/adopt` | Adopt page |
 | `/donate` | Donate page |
+| `/foster` | Foster page |
+| `/who-we-are` | Who We Are page |
+| `/contact` | Contact page |
+| `/adopt/8388` | Cat detail page |
+| `/adopt/8420` | Cat detail page |
+| `/privacy-policy` | Privacy policy page |
 
 ## 0.18 Layout audit exceptions
 
@@ -39,7 +45,7 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 | `bar li "Contact" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
 | `bar a "Contact" { * } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
 | `#header { rows } @768-1130` | The menu collapses below `$nav-screen` (1130px) and wrapped to two or three rows in the original; requested by the person (2026-12-04). |
-| `#fixed-top { covered } @768-768` | The original header covered the first text at 768px; the collapsed menu does not. |
+| `#fixed-top { covered } @768-1129` | The original header wrapped to more rows than the collapsed menu and covered the first text; the collapsed menu does not. |
 | `#fixed-top { bottom } @768-1129` | The collapsed menu has a different bar height from the original's wrapped navigation; requested by the person (2026-12-04). |
 | `* { font-family }` | `$font-family` is `sans-serif`; the original named Oxygen first, loaded no font file and rendered sans-serif. |
 

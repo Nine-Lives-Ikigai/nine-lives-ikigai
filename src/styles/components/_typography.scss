@@ -55,6 +55,16 @@ h2 {
   }
 }
 
+// Paragraphs carry their margin above and none below; this overrides the margin
+// the shared base sets.
+p {
+  margin: $space-md 0 0;
+
+  @include breakpoint($small-screen) {
+    margin: $space-sm 0 0;
+  }
+}
+
 p,
 a,
 span,
