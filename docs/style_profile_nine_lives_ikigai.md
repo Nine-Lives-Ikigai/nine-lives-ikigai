@@ -79,7 +79,7 @@ The reference site is the base site (`patrick-petrushonis`, profile `style_profi
 | Partial | Relation to the base site |
 |---|---|
 | `utilities/_functions`, `_helpers`, `_index`, `_mixins` | identical |
-| `utilities/_variables` | differs: palette groups `secondary` (with tones `lightest`, `darkest`, `deep`), `slate`, `mono`; site roles `accent`, `accent-bright`, `accent-deep`, `accent-lightest`, `focus-ring`, `link-text`; `$gray-jet-*` and `$shade-25` tones, `$select-arrow-color`, `$radius-sm`, `$touch-target`, z-index tokens; no `$prose-*` tokens |
+| `utilities/_variables` | differs: palette groups `secondary` (with tones `lightest`, `darkest`, `deep`), `slate`, `mono`; site roles `accent`, `accent-bright`, `accent-deep`, `focus-ring`, `link-text`; `$gray-jet-*` and `$shade-25` tones, `$select-arrow-color`, `$radius-sm`, `$touch-target`, z-index tokens; no `$prose-*` tokens |
 | `utilities/_site-mixins` | new here |
 | `utilities/_themes` | identical |
 | `base/_base` | identical |
@@ -98,7 +98,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Palette | `$color-map`: `primary` (`lightest`, `light`, `mild`, `mid`, `dark`), `secondary` (`lightest`, `light`, `mid`, `dark`, `darkest`, `deep`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `slate` (`mid`), `mono` (`ink`) |
 | Translucent tones | `$gray-jet-50`, `$gray-jet-80`, `$gray-jet-95`, `$shade-25` |
 | Form | `$select-arrow-color`, `$radius-sm`, `$touch-target` |
-| Site roles | `$site-roles-light`, `$site-roles-dark` (`accent`, `accent-bright`, `accent-deep`, `accent-lightest`, `focus-ring`, `link-text`) |
+| Site roles | `$site-roles-light`, `$site-roles-dark` (`accent`, `accent-bright`, `accent-deep`, `focus-ring`, `link-text`) |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` 1130px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
@@ -133,7 +133,6 @@ The footer height reserved below the content is measured at runtime by `useEleme
 | `accent` | Yellow text and borders on the page surface: labels, meta, quotes, button borders, accordion text | secondary-deep `#6b5a00` | secondary-mid `#e5c100` |
 | `accent-bright` | Button text and the open accordion item | secondary-deep `#6b5a00` | secondary-light `#ffd700` |
 | `accent-deep` | Accordion trigger and filter chip border | secondary-deep `#6b5a00` | secondary-dark `#ccac00` |
-| `accent-lightest` | Alternate service card number and title | secondary-deep `#6b5a00` | secondary-lightest `#ffe34c` |
 | `focus-ring` | Focus outline on every control | primary-mild `#526a45` | gray-light `#f0f2f3` |
 | `link-text` | Link text | primary-mild `#526a45` | primary-lightest `#d1dacc` |
 
@@ -150,7 +149,7 @@ A scoped band (3.1) sets the dark roles with `@include theme-dark`; the mixin co
 | Role | Required | Light | Dark |
 |---|---|---|---|
 | `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 5.33 | 13.58, 7.10, 7.00 |
-| `accent`, `accent-bright`, `accent-deep`, `accent-lightest` | 4.5 | 6.06, 6.06, 6.06, 6.06 | 8.69, 10.87, 6.88, 11.87 |
+| `accent`, `accent-bright`, `accent-deep` | 4.5 | 6.06, 6.06, 6.06 | 8.69, 10.87, 6.88 |
 | `link-text` | 4.5 | 5.33 | 10.61 |
 | `focus`, `focus-ring`, `border-strong`, `fill-strong` | 3 | 5.33, 5.33, 5.08, 13.58 | 7.00, 13.58, 7.10, **2.67** |
 | `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
@@ -237,7 +236,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.sho
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top`, `.is-visible`, `.button__chip`, `.button__chip--active` | Brand fills and text; themed chip |
 | `_accordion` | `.accordion-button`, `.accordion-button__icon`, `.accordion-button__content` | Themed |
-| `_cards` | `.flex-content`, `.card-grid`, `.cat-card`, `.cat-card__image`, `.cat-card__body`, `.cat-card__name`, `.cat-card__meta`, `.cat-card__description`, `.service-card`, `.service-card--alt`, `.service-card__number`, `.service-card__title`, `.service-card__description`, `.service-card__button`, `.xl-card`, `.xl-card__title` | Themed; service and xl cards brand |
+| `_cards` | `.flex-content`, `.card-grid`, `.cat-card`, `.cat-card__image`, `.cat-card__body`, `.cat-card__name`, `.cat-card__meta`, `.cat-card__description`, `.service-card`, `.service-card__number`, `.service-card__title`, `.service-card__description`, `.service-card__button`, `.xl-card`, `.xl-card__title` | Themed; service and xl cards brand |
 | `_filters` | `.filters__bar`, `.filters__controls`, `.filters__controls--open` | Layout only |
 | `_gallery` | `.cat-gallery`, `.cat-gallery__main`, `.cat-gallery__image`, `.cat-gallery__thumbnails`, `.thumbnail-button`, `.thumbnail-button--active`, `.gallery-button`, `.gallery-button--prev`, `.gallery-button--next`, `.gallery-button--lightbox-close`, `.cat-gallery__lightbox`, `.cat-gallery__lightbox-image`, `.cat-gallery__lightbox-counter` | Themed; buttons and lightbox brand |
 | `_sections` | `.main-container`, `.section`, `.section--hero`, `.section--hero-small`, `.section--primary`, `.section--dark`, `.section__title`, `.section__label`, `.section__body`, `.cat-card__description`, `.section__content`, `.section__quote`, `.section__cite`, `.section__embed-frame` | Themed; `--primary` and `--dark` bands brand |
@@ -251,7 +250,7 @@ Markup hooks with no rule: `.cat-card__cta`, `.cat-detail__meta`, `.section__gro
 
 ## 12.4 Runtime class names
 
-Applies (React). Classes are set with `className`. `PageSection` uses complete strings per variant. `CtaButton`, `FilterGroup`, `AccordionItem` and the nav links in `Header.tsx` build a class name from a template or from `data.json` variants (`button--primary`, `button--secondary`, `button--gray`, `service-card--alt`); the checker does not resolve those, so each is reported as unused (4.1.4) until a complete string carries it.
+Applies (React). Classes are set with `className`. `PageSection` uses complete strings per variant. `CtaButton`, `FilterGroup`, `AccordionItem` and the nav links in `Header.tsx` build a class name from a template or from `data.json` variants (`button--primary`, `button--secondary`, `button--gray`); the checker does not resolve those, so section 12.2 lists each.
 
 ## 15.9 Checker settings
 

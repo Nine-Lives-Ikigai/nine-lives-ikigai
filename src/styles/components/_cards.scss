@@ -62,9 +62,9 @@
 }
 
 // Service card: a column, so the optional button sits at the bottom of the
-// card whatever its height. A brand fill in both themes (the alternate card
-// is transparent and keeps the page's theme).
+// card whatever its height. A brand fill in both themes.
 .service-card {
+  @include theme-dark;
   background-color: color(primary, mid);
   border: 3px solid color(secondary, dark);
   border-radius: 16px;
@@ -75,24 +75,6 @@
   margin: $space-md 0 0;
   padding-bottom: $space-sm;
   text-align: left;
-}
-
-.service-card:not(.service-card--alt) {
-  @include theme-dark;
-}
-
-// Alternate service card
-.service-card--alt {
-  background-color: transparent;
-
-  .service-card__number,
-  .service-card__title {
-    color: theme(accent-lightest);
-  }
-
-  .service-card__description {
-    color: theme(accent);
-  }
 }
 
 // Service card content
