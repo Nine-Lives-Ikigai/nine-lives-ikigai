@@ -219,8 +219,11 @@ The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-sect
 | `.button__chip--active` | `FilterGroup.tsx` | `.button__chip` | `_buttons.scss` |
 | `.filters__controls--open` | `Adopt.tsx` | `.filters__controls` | `_filters.scss` |
 | `.thumbnail-button--active` | `CatGallery.tsx` | `.thumbnail-button` | `_gallery.scss` |
+| `.button--primary` | `data/data.json` (`variant`) | a call-to-action button | `_buttons.scss` |
+| `.button--secondary` | `data/data.json` (`variant`) | a call-to-action button | `_buttons.scss` |
+| `.button--gray` | `data/data.json` (`variant`) | a call-to-action button | `_buttons.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.show-nav`, `.button__chip--active`, `.filters__controls--open`, `.thumbnail-button--active`.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.show-nav`, `.button__chip--active`, `.filters__controls--open`, `.thumbnail-button--active`, `.button--primary`, `.button--secondary`, `.button--gray`.
 
 ## 12.3 Components and hooks
 

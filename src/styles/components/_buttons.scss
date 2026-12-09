@@ -2,6 +2,9 @@
 @use '../utilities/site-mixins' as *;
 @use '../utilities/themes' as *;
 
+// Set from the variant value of each button in data/data.json: .button--primary,
+// .button--secondary and .button--gray.
+
 // Buttons: the .button base and its variants, the filter chip and the
 // return-to-top circle.
 .button {
