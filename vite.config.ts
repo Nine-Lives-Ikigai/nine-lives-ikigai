@@ -40,7 +40,6 @@ export default defineConfig({
     }
   ],
   server: {
-    port: 4000,
     proxy: {
       '/api': {
         // Wrangler's local dev server default port is 8787
