@@ -262,7 +262,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_forms` | `.form__honeypot` | Brand fills |
 | `_header` | `.header-container`, `.fixed`, `.button`, `.header-container--slim`, `.header-controls`, `.header-logo` | Brand bar |
 | `_header-extras` | `.header-container` | Brand bar |
-| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`, `.header-container--slim` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`, `.nav__primary`, `.header-container--slim` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.header-container--slim`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_footer-extras` | `.footer-container`, `.footer-signature` | Brand bar |
