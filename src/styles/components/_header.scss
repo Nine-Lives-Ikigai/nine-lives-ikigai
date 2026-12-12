@@ -1,20 +1,15 @@
 @use '../utilities' as *;
-@use '../utilities/themes' as *;
+@use 'header-tokens' as tokens;
 
-// Site header: a fixed brand bar with the logo, nav list and hamburger toggle.
-// Script-toggled, all set by Header.tsx: .fixed (hard-coded in the markup),
-// .header-container--slim (useSlimHeader, past 100px of scroll) and .show-nav
-// (the nav list's open state below $nav-screen). The bar is a brand fill in
-// both themes, so it takes the dark theme's roles.
+// Header bar: a fixed brand bar, identical in both themes.
+// Script-toggled: .header-container--slim on .header-container (set by
+// Header.tsx). .fixed is written into the markup by Header.tsx.
 .header-container {
-  @include theme-dark;
-
   position: fixed;
-  top: -65px;
-  background-color: color(primary, dark);
-  border-bottom: 2px solid color(secondary, dark);
-  box-shadow: 0 2px 8px 0 $gray-jet-80;
-  color: color(secondary, lightest);
+  top: -$header-height-mobile;
+  background-color: tokens.$background-color;
+  background-image: tokens.$background-image;
+  border-bottom: tokens.$border-bottom;
   opacity: 0;
   overflow: hidden;
   transition: $transition;
@@ -29,27 +24,20 @@
   }
 
   .button {
+    background-color: tokens.$button-background-color;
+    border: tokens.$button-border;
+    border-radius: tokens.$button-border-radius;
     font-weight: 700;
     margin: $space-sm 0;
   }
 
-  .button--alt {
-    background-color: color(secondary, dark);
-    border: 2px solid color(gray, light);
-    color: color(gray, light);
-
-    &:hover {
-      background-color: color(gray, light);
-      border-color: color(secondary, lightest);
-      color: color(gray, jet);
-    }
-  }
+  :focus-visible { outline-color: tokens.$focus-outline-color; }
 }
 
 .header-container--slim {
-  @include breakpoint($nav-screen) {
+  @include breakpoint($small-screen) {
     .button {
-      margin: 6px 0;
+      margin: 0;
     }
   }
 }
@@ -66,88 +54,3 @@
     margin: 0 0 0 $space-md;
   }
 }
-
-.header-controls ul {
-  display: none;
-  float: right;
-  height: auto;
-  line-height: 33px;
-  list-style: none;
-  margin: 0;
-  padding: 0 $space-sm;
-  width: auto;
-
-  &.show-nav {
-    display: block;
-    margin: 0 0 $space-md;
-    width: 100%;
-
-    li {
-      float: none;
-      text-align: right;
-    }
-  }
-
-  li {
-    float: left;
-    padding: 0 $space-md 0 0;
-  }
-
-  @include breakpoint($nav-screen) {
-    display: block;
-  }
-}
-
-.header-controls__nav-toggle {
-  position: relative;
-  float: right;
-  height: 24px;
-  margin: 20px $space-md 20px $space-sm;
-  width: 28px;
-
-  input[type='checkbox'] {
-    position: absolute;
-    cursor: pointer;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    width: 100%;
-    z-index: 1;
-
-    &:checked + span { background: transparent; }
-    &:checked + span:before { transform: rotate(-45deg) translate(-4px, 12px); }
-    &:checked + span:after { transform: rotate(45deg) translate(-1px, -8px); }
-
-    // The checkbox is transparent, so its focus ring shows on the icon.
-    &:focus-visible + span {
-      outline: 2px solid theme(focus-ring);
-      outline-offset: 2px;
-    }
-  }
-
-  @include breakpoint($nav-screen) {
-    display: none;
-  }
-}
-
-.nav-icon {
-  position: absolute;
-  top: 9.5px;
-  background: color(gray, light);
-  height: 5px;
-  width: 100%;
-
-  &:before,
-  &:after {
-    position: absolute;
-    background: color(gray, light);
-    content: '';
-    height: 5px;
-    transition: $transition;
-    width: 100%;
-  }
-
-  &:before { top: -9px; }
-  &:after { top: 9px; }
-}
-

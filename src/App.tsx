@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Layout from './components/Layout/Layout';
+import { Layout } from './components/Layout';
 
 // Pages
 import Home from './pages/Home';

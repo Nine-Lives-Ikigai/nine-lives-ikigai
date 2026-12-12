@@ -1,20 +1,18 @@
 @use '../utilities' as *;
-@use '../utilities/themes' as *;
+@use 'footer-tokens' as tokens;
 
-// Site footer: a brand bar with the signature and the social icon list. The
-// bar is a brand fill in both themes, so it takes the dark theme's roles.
 .footer-container {
-  @include theme-dark;
-
   position: absolute;
   bottom: 0;
   left: 0;
-  background-color: color(primary, dark);
-  border-top: 2px solid color(secondary, dark);
-  box-shadow: 0 2px 4px 0 $gray-jet-80 inset;
+  background-color: tokens.$background-color;
+  background-image: tokens.$background-image;
+  border-top: tokens.$border-top;
+  box-sizing: tokens.$box-sizing;
   min-height: $footer-height;
-  padding: $space-sm 0;
   width: 100%;
+
+  :focus-visible { outline-color: color(gray, light); }
 
   .footer-controls {
     position: relative;
@@ -23,66 +21,20 @@
     max-width: $large-screen;
     text-align: left;
 
-    @include breakpoint($small-screen) {
-      text-align: center;
-    }
+    @include breakpoint($small-screen) { text-align: center; }
   }
 
   .footer-signature {
-    color: color(secondary, lightest);
+    color: tokens.$signature-color;
     display: inline-block;
     font-size: 12px;
-    font-weight: 600;
     line-height: 16px;
     margin: $space-sm;
 
     @include breakpoint($small-screen) {
-      line-height: 32px;
+      line-height: $footer-height;
       margin: 0;
       text-align: center;
-    }
-  }
-}
-
-.social-icon__container {
-  height: auto;
-  line-height: $footer-height;
-  list-style: none;
-  margin: 0;
-  padding: 0 $space-sm;
-  width: auto;
-
-  .social-icon {
-    float: left;
-    padding: 0 16px 0 0;
-  }
-
-  .social-icon a {
-    color: color(secondary, lightest);
-    display: inline-flex;
-    vertical-align: middle;
-
-    &:hover,
-    &:focus-visible {
-      opacity: 0.75;
-    }
-  }
-
-  .social-icon svg {
-    fill: currentColor;
-    height: 20px;
-    width: 20px;
-  }
-
-  @include breakpoint($small-screen) {
-    line-height: 32px;
-    padding: 0;
-    text-align: center;
-
-    .social-icon {
-      display: inline-block;
-      float: none;
-      padding: 0 8px;
     }
   }
 }

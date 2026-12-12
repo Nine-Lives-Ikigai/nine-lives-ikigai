@@ -50,8 +50,8 @@
   }
 }
 
-// Fixed circle at the bottom-right corner. ScrollToTop.tsx adds .is-visible
-// past 100px of scroll.
+// Fixed circle at the bottom-right corner. ScrollToTop.tsx (the scroll pack) adds .is-visible past
+// 100px of scroll; the arrow is an <img> whose color comes from the SVG file.
 .button__return-top {
   @include icon-button;
 
@@ -60,13 +60,15 @@
   bottom: $space-sm;
   align-items: center;
   background-color: color(primary, dark);
+  border: 2px solid theme(accent);
   border-radius: 50%;
   box-shadow: -2px 2px 4px 0 $gray-jet-80;
   color: color(secondary, light);
+  cursor: pointer;
   display: flex;
   justify-content: center;
   opacity: 0;
-  transform: rotate(-90deg);
+  text-decoration: none;
   transition: $transition;
   visibility: hidden;
   z-index: $button-return-top;
@@ -76,22 +78,15 @@
     visibility: visible;
   }
 
-  // Chevron points right; the button's -90deg rotation turns it upward.
-  span::after {
-    border-right: 3px solid currentColor;
-    border-top: 3px solid currentColor;
-    content: '';
+  img {
     display: block;
-    height: 12px;
-    // Optical centering: the chevron's visible mass sits right of its box center.
-    margin-left: -4px;
-    transform: rotate(45deg);
-    width: 12px;
+    height: 22px;
+    width: 22px;
   }
 
   @include hover-highlight {
     background-color: color(primary, mid);
-    transform: rotate(-90deg) translateX(2px);
+    transform: translateY(-2px);
   }
 }
 

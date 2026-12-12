@@ -2,7 +2,7 @@
 
 Profile for `scss_style_guide.md` (§16). It holds every fact specific to nine-lives-ikigai (Vite, React 19 TSX). A rule in the core guide refers here; the core names no file, class, or value of this site. `scripts/check_styles.py --profile <this file>` reads the tables below and compares them to the code (15.7).
 
-*Last reviewed: 2026-12-03. Stack: Vite with Dart Sass (the `sass` package; installing it is enough for `.scss`, no Vite plugin: [Vite docs](https://vite.dev/guide/features)), module system (`@use`, `@forward`, `sass:map`), loaded through `src/styles/main.scss`, imported by `src/main.tsx`. Markup is React 19 TSX and `index.html`. Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
+*Last reviewed: 2026-12-11. Stack: Vite with Dart Sass (the `sass` package; installing it is enough for `.scss`, no Vite plugin: [Vite docs](https://vite.dev/guide/features)), module system (`@use`, `@forward`, `sass:map`), loaded through `src/styles/main.scss`, imported by `src/main.tsx`. Markup is React 19 TSX and `index.html`. Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
 
 ---
 
@@ -48,6 +48,20 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 | `#fixed-top { covered } @768-1129` | The original header wrapped to more rows than the collapsed menu and covered the first text; the collapsed menu does not. |
 | `#fixed-top { bottom } @768-1129` | The collapsed menu has a different bar height from the original's wrapped navigation; requested by the person (2026-12-04). |
 | `* { font-family }` | `$font-family` is `sans-serif`; the original named Oxygen first, loaded no font file and rendered sans-serif. |
+| `bar li "Adopt" { * } @1130-1366` | From `$nav-screen` (1130px) up Adopt is the shared `.button` of the Nav pack, in uppercase, and the other entries are `.nav__link` text; owner decision S38, 2026-12-11. |
+| `bar a "Adopt" { * } @1130-1366` | From `$nav-screen` (1130px) up Adopt is the shared `.button` of the Nav pack, in uppercase, and the other entries are `.nav__link` text; owner decision S38, 2026-12-11. |
+| `bar li "Foster" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar a "Foster" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar li "Donate" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar a "Donate" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar li "Services" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar a "Services" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar li "Who We Are" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar a "Who We Are" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar li "Contact" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `bar a "Contact" { * } @1130-1366` | From `$nav-screen` (1130px) up the entries are `.nav__link` text of the shared Nav pack: uppercase, weight 600, 11px gaps and no 150px button box; owner decision S38, 2026-12-11. |
+| `#fixed-top { bottom } @1130-1130` | At 1130px the original's 150px entries wrapped to two rows; the narrower `.nav__link` entries fit one row, so the bar is 66px; owner decision S38, 2026-12-11. |
+| `#fixed-top { covered } @1130-1130` | At 1130px the original's 150px entries wrapped to two rows; the narrower `.nav__link` entries fit one row, so the bar is 66px; owner decision S38, 2026-12-11. |
 
 ## 1.1 Layout
 
@@ -68,7 +82,8 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 └── components/
     ├── _typography.scss  _flex.scss  _forms.scss
-    ├── _header.scss  _theme-toggle.scss  _footer.scss
+    ├── _header.scss  _header-tokens.scss  _header-extras.scss  _nav.scss  _nav-tokens.scss
+    ├── _theme-toggle.scss  _footer.scss  _footer-tokens.scss  _footer-extras.scss
     └── _buttons.scss  _accordion.scss  _cards.scss  _filters.scss  _gallery.scss  _sections.scss
 ```
 
@@ -102,14 +117,15 @@ The checker does not compare this table; 1.4.3 covers it.
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` 1130px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 0, `$footer-height` 55px |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 66px, `$footer-height` 55px |
+| Controls | `$nav-toggle-size` 28px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
-| Layering | `$header-container`, `$button-return-top`, `$lightbox-overlay`, `$lightbox-overlay-close` (z-index) |
+| Layering | `$header-container`, `$button-return-top`, `$lightbox-overlay`, `$lightbox-overlay-close`, `$z-nav-toggle` (z-index) |
 
 ## 2.3 Derived values
 
-`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. The header is 66px tall: the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 2px border. Below `$nav-screen` the hamburger (24px) + 2 × 20px margins + the border gives the same 66px. The theme toggle is 42px tall with `$space-sm` margins. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
+`$header-height` is 0: the header is fixed, so the shared page shell reserves no top padding. The header is 66px tall: the header's `.button` box (16px line-height + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 2px border. `$header-height-mobile` is that height; below `$nav-screen` the hamburger (`$nav-toggle-size`) is placed from it. The theme toggle is 42px tall with `$space-sm` margins. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
 
 The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is its minimum. The scroll threshold `100` appears in `Header.tsx` and `ScrollToTop.tsx` and mirrors no CSS value.
 
@@ -158,6 +174,19 @@ Light text (`#f0f2f3`) on the brand fill `#678557` is 3.69:1; on the input fill 
 
 Exempt role: dark `fill-strong` (2.67:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
 
+## 3.6 Color audit exceptions
+
+Intended, approved differences from the original build's colors.
+
+| Item | Reason |
+|---|---|
+| `.header-container .button--alt { * }` | Adopt is the shared `.button` of the Nav pack, not the gold-filled `.button--alt`; owner decision S38, 2026-12-11. |
+| `.header-container .button--alt:hover { * }` | Adopt is the shared `.button` of the Nav pack, with its own hover; owner decision S38, 2026-12-11. |
+| `.header-controls__nav-toggle input[type=checkbox]:focus-visible+span { outline }` | Renamed `.nav__toggle input[type=checkbox]:focus-visible+.nav__toggle-icon`; the outline is `2px solid #f0f2f3` as before. |
+| `.nav-icon { background }` | Renamed `.nav__toggle-icon`, which sets `background-color`; the color is `#f0f2f3` as before. |
+| `.nav-icon:after { background }` | Renamed `.nav__toggle-icon:after`, which sets `background-color`; the color is `#f0f2f3` as before. |
+| `.nav-icon:before { background }` | Renamed `.nav__toggle-icon:before`, which sets `background-color`; the color is `#f0f2f3` as before. |
+
 ## 4.3 Image mixins
 
 None.
@@ -200,11 +229,11 @@ None. No component conveys status.
 
 ## 11.8 Expanding regions and tabs
 
-The nav list expands below `$nav-screen` (1130px: the buttons wrap to two or more rows between 768px and there, measured by the person) (`.show-nav`, set by `Header.tsx`). The accordion trigger sets `aria-expanded` (`AccordionItem.tsx`; styled by `.accordion-button[aria-expanded='true']`). The filter controls expand with `.filters__controls--open` (`Adopt.tsx`).
+The nav list expands below `$nav-screen` (1130px: the buttons wrap to two or more rows between 768px and there, measured by the person) (`.is-open` on `.nav__menu`, set by `Nav.tsx`). The accordion trigger sets `aria-expanded` (`AccordionItem.tsx`; styled by `.accordion-button[aria-expanded='true']`). The filter controls expand with `.filters__controls--open` (`Adopt.tsx`).
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-section component is `PageSection` (`components/PageSection.tsx`), rendering `.section > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height (the bottom padding of `#section-top`). Class names in `index.html` count as markup uses.
+The layout component is `Layout` (`components/Layout.tsx`). The page-section component is `PageSection` (`components/PageSection.tsx`), rendering `.section > .section__content`. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height (the bottom padding of `#section-top`). Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
@@ -212,9 +241,9 @@ The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-sect
 |---|---|---|---|
 | `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss`, `components/_sections.scss` |
 | `.fixed` | `Header.tsx` | `.header-container` | `_header.scss` |
-| `.header-container--slim` | `Header.tsx` (`useSlimHeader`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
-| `.show-nav` | `Header.tsx` | the nav `ul` | `_header.scss` |
-| `.is-visible` | `ScrollToTop.tsx` (`useScrollVisibility`, 100px) | `.button__return-top` | `_buttons.scss` |
+| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss`, `_nav.scss` |
+| `.is-open` | `Nav.tsx` (the menu checkbox) | `.nav__menu` | `_nav.scss` |
+| `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.button__chip--active` | `FilterGroup.tsx` | `.button__chip` | `_buttons.scss` |
 | `.filters__controls--open` | `Adopt.tsx` | `.filters__controls` | `_filters.scss` |
 | `.thumbnail-button--active` | `CatGallery.tsx` | `.thumbnail-button` | `_gallery.scss` |
@@ -222,7 +251,7 @@ The layout component is `Layout` (`components/Layout/Layout.tsx`). The page-sect
 | `.button--secondary` | `data/data.json` (`variant`) | a call-to-action button | `_buttons.scss` |
 | `.button--gray` | `data/data.json` (`variant`) | a call-to-action button | `_buttons.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.show-nav`, `.button__chip--active`, `.filters__controls--open`, `.thumbnail-button--active`, `.button--primary`, `.button--secondary`, `.button--gray`.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.button__chip--active`, `.filters__controls--open`, `.thumbnail-button--active`, `.button--primary`, `.button--secondary`, `.button--gray`.
 
 ## 12.3 Components and hooks
 
@@ -231,9 +260,12 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.sho
 | `_typography` | element rules | Themed |
 | `_flex` | `.flex-content`, `.flex--tall`, `.flex--center`, `.flex--column-mobile` | Layout only |
 | `_forms` | `.form__honeypot` | Brand fills |
-| `_header` | `.header-container`, `.fixed`, `.button`, `.button--alt`, `.header-container--slim`, `.header-controls`, `.header-logo`, `.show-nav`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
+| `_header` | `.header-container`, `.fixed`, `.button`, `.header-container--slim`, `.header-controls`, `.header-logo` | Brand bar |
+| `_header-extras` | `.header-container` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`, `.header-container--slim` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.header-container--slim`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Brand bar |
-| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
+| `_footer-extras` | `.footer-container`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top`, `.is-visible`, `.button__chip`, `.button__chip--active` | Brand fills and text; themed chip |
 | `_accordion` | `.accordion-button`, `.accordion-button__icon`, `.accordion-button__content` | Themed |
 | `_cards` | `.flex-content`, `.card-grid`, `.cat-card`, `.cat-card__image`, `.cat-card__body`, `.cat-card__name`, `.cat-card__meta`, `.cat-card__description`, `.service-card`, `.service-card__number`, `.service-card__title`, `.service-card__description`, `.service-card__button`, `.xl-card`, `.xl-card__title` | Themed; service and xl cards brand |
@@ -246,11 +278,11 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.sho
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.cat-card__cta`, `.cat-detail__meta`, `.section__group`, `.section__group-title`, `.section__hero`, `.section__hero--page`, `.section__item`.
+Markup hooks with no rule: `.cat-card__cta`, `.cat-detail__meta`, `.section__group`, `.section__group-title`, `.section__hero`, `.section__hero--page`, `.section__item`, `.nav__toggle-switch`.
 
 ## 12.4 Runtime class names
 
-Applies (React). Classes are set with `className`. `PageSection` uses complete strings per variant. `CtaButton`, `FilterGroup`, `AccordionItem` and the nav links in `Header.tsx` build a class name from a template or from `data.json` variants (`button--primary`, `button--secondary`, `button--gray`); the checker does not resolve those, so section 12.2 lists each.
+Applies (React). Classes are set with `className`. `PageSection` uses complete strings per variant. `CtaButton`, `FilterGroup` and `AccordionItem` build a class name from a template or from `data.json` variants (`button--primary`, `button--secondary`, `button--gray`); the checker does not resolve those, so section 12.2 lists each.
 
 ## 15.9 Checker settings
 

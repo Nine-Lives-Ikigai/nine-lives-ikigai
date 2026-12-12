@@ -1,0 +1,16 @@
+@use '../utilities' as *;
+@use '../utilities/themes' as *;
+
+// Values the shared header partial (_header.scss) has no token for. The bar is a brand fill in both
+// themes, so it takes the dark theme's roles.
+.header-container {
+  @include theme-dark;
+
+  box-shadow: 0 2px 8px 0 $gray-jet-80;
+  color: color(secondary, lightest);
+}
+
+// A section the header menu links to clears the fixed bar: the bar's height and one $space-sm gap.
+section[id] {
+  scroll-margin-top: $header-height-mobile + $space-sm;
+}

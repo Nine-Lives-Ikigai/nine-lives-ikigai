@@ -97,6 +97,12 @@ $touch-target: 44px;
 $header-height: 0;
 $footer-height: 55px;
 
+// Header menu. The header is 66px tall at every width; the hamburger icon is square and sits
+// above the bar's content.
+$header-height-mobile: 66px;
+$nav-toggle-size: 28px;
+$z-nav-toggle: 1;
+
 // Motion
 $transition: all 0.3s ease-out;
 

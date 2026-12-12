@@ -1,0 +1,17 @@
+import type { NavItem } from '../components/Nav';
+
+// Header menu entries the site owns: the toolkit copies this file once and never overwrites it.
+// An empty list means no menu: Nav renders nothing.
+//
+// Each entry has a kind, a label and an href, and may set primary to draw it as a button:
+//   { kind: 'anchor', label: 'Story', href: '#story' }       an element of the home page
+//   { kind: 'page', label: 'Contact', href: '/contact' }     a route of the site
+//   { kind: 'external', label: 'Eidetus', href: 'https://www.eidetus.com' }   another site
+export const HEADER_NAV: readonly NavItem[] = [
+  { kind: 'page', label: 'Adopt', href: '/adopt', primary: true },
+  { kind: 'page', label: 'Foster', href: '/foster' },
+  { kind: 'page', label: 'Donate', href: '/donate' },
+  { kind: 'anchor', label: 'Services', href: '#services' },
+  { kind: 'page', label: 'Who We Are', href: '/who-we-are' },
+  { kind: 'page', label: 'Contact', href: '/contact' },
+];

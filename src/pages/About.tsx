@@ -43,7 +43,7 @@ const About = ({ data }: AboutProps) => {
         <h2 className="section__title">{transparency.title}</h2>
         <p className="section__body">{transparency.body}</p>
         {transparency.cta && (
-          <a href={transparency.cta.href} className="button button--alt">
+          <a href={transparency.cta.href} className="button">
             {transparency.cta.label}
           </a>
         )}

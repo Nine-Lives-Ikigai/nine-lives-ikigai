@@ -180,27 +180,6 @@
       ]
     }
   },
-  "header": {
-    "brand": "Nine Lives Ikigai",
-    "navToggle": {
-      "openLabel": "Open navigation menu",
-      "closeLabel": "Close navigation menu"
-    },
-    "links": [
-      { "label": "Adopt", "href": "/adopt", "variant": "button--alt" },
-      { "label": "Foster", "href": "/foster", "variant": "" },
-      { "label": "Donate", "href": "/donate", "variant": "" },
-      { "label": "Services", "href": "#services", "variant": "" },
-      { "label": "Who We Are", "href": "/who-we-are", "variant": "" },
-      { "label": "Contact", "href": "/contact", "variant": "" }
-    ]
-  },
-  "footer": {
-    "legalLine": "Nine Lives Ikigai, Inc. is a California nonprofit public benefit corporation. EIN: 42-2634127.",
-    "taxExemptStatusNote": "Nine Lives Ikigai, Inc. is recognized as tax-exempt under IRC Section 501(c)(3), effective April 21, 2026. Contributions are tax-deductible under IRC Section 170.",
-    "copyright": "Copyright © Nine Lives Ikigai, Inc.",
-    "rights": "All rights reserved."
-  },
   "home": {
     "hero": {
       "title": "Nine Lives Ikigai",
