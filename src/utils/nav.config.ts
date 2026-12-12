@@ -9,9 +9,9 @@ import type { NavItem } from '../components/Nav';
 //   { kind: 'external', label: 'Eidetus', href: 'https://www.eidetus.com' }   another site
 export const HEADER_NAV: readonly NavItem[] = [
   { kind: 'page', label: 'Adopt', href: '/adopt', primary: true },
-  { kind: 'page', label: 'Foster', href: '/foster' },
-  { kind: 'page', label: 'Donate', href: '/donate' },
-  { kind: 'anchor', label: 'Services', href: '#services' },
-  { kind: 'page', label: 'Who We Are', href: '/who-we-are' },
-  { kind: 'page', label: 'Contact', href: '/contact' },
+  { kind: 'page', label: 'Foster', href: '/foster', button: true },
+  { kind: 'page', label: 'Donate', href: '/donate', button: true },
+  { kind: 'anchor', label: 'Services', href: '#services', button: true },
+  { kind: 'page', label: 'Who We Are', href: '/who-we-are', button: true },
+  { kind: 'page', label: 'Contact', href: '/contact', button: true },
 ];
