@@ -83,7 +83,7 @@ src/styles/
 └── components/
     ├── _typography.scss  _flex.scss  _forms.scss
     ├── _header.scss  _header-tokens.scss  _header-extras.scss  _nav.scss  _nav-tokens.scss
-    ├── _theme-toggle.scss  _footer.scss  _footer-tokens.scss  _footer-extras.scss
+    ├── _theme-toggle.scss  _theme-toggle-tokens.scss  _footer.scss  _footer-tokens.scss  _footer-extras.scss
     └── _buttons.scss  _accordion.scss  _cards.scss  _filters.scss  _gallery.scss  _sections.scss
 ```
 
