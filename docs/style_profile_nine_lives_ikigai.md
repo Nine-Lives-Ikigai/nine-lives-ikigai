@@ -241,7 +241,7 @@ The layout component is `Layout` (`components/Layout.tsx`). The page-section com
 |---|---|---|---|
 | `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss`, `components/_sections.scss` |
 | `.fixed` | `Header.tsx` | `.header-container` | `_header.scss` |
-| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss`, `_nav.scss` |
+| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
 | `.is-open` | `Nav.tsx` (the menu checkbox) | `.nav__menu` | `_nav.scss` |
 | `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.button__chip--active` | `FilterGroup.tsx` | `.button__chip` | `_buttons.scss` |
@@ -262,7 +262,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_forms` | `.form__honeypot` | Brand fills |
 | `_header` | `.header-container`, `.fixed`, `.button`, `.header-container--slim`, `.header-controls`, `.header-logo` | Brand bar |
 | `_header-extras` | `.header-container` | Brand bar |
-| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__primary`, `.header-container--slim` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__primary` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.header-container--slim`, `.theme-toggle__icon`, `.theme-toggle__icon--sun`, `.theme-toggle__icon--moon` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_footer-extras` | `.footer-container`, `.footer-signature` | Brand bar |
