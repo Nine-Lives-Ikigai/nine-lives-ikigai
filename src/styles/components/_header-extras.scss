@@ -17,6 +17,7 @@
 
   &:hover {
     background-color: theme(focus-ring);
+    border-color: theme(accent-deep);
     color: theme(accent-deep);
   }
 }
