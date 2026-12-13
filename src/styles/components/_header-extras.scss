@@ -10,6 +10,17 @@
   color: color(secondary, lightest);
 }
 
+// The primary button in the bar takes the accent fill, so it differs from the plain buttons beside it.
+.header-container .button--primary {
+  background-color: theme(accent-deep);
+  color: theme(text);
+
+  &:hover {
+    background-color: theme(focus-ring);
+    color: theme(accent-deep);
+  }
+}
+
 // A section the header menu links to clears the fixed bar: the bar's height and one $space-sm gap.
 section[id] {
   scroll-margin-top: $header-height-mobile + $space-sm;
