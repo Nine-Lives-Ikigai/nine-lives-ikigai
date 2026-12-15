@@ -46,7 +46,7 @@
   color: color(gray, light);
 
   @include hover-highlight {
-    background-color: color(slate, mid);
+    background-color: color(gray, mid);
   }
 }
 

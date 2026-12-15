@@ -27,20 +27,12 @@ $color-map: (
     mid: #5a6877,
     dark: #434c56,
     jet: #21262b
-  ),
-  // The original gray tone `mid`; the role tone `gray` `mid` is darker so text
-  // passes contrast on the light surface.
-  slate: (
-    mid: #708090
-  ),
-  mono: (
-    ink: #000
   )
 );
 
-// Translucent tones for shadows, scrims and overlays: gray-jet at 50%, 80% and
-// 95% opacity, and mono-ink at 25%.
-$shade-25: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.25);
+// Translucent tones for shadows, scrims and overlays: gray-jet at 25%, 50%, 80% and
+// 95% opacity.
+$shade-25: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.25);
 $gray-jet-50: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
 $gray-jet-80: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.8);
 $gray-jet-95: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.95);

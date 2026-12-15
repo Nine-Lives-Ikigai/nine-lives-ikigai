@@ -110,7 +110,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`lightest`, `light`, `mild`, `mid`, `dark`), `secondary` (`lightest`, `light`, `mid`, `dark`, `darkest`, `deep`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `slate` (`mid`), `mono` (`ink`) |
+| Palette | `$color-map`: `primary` (`lightest`, `light`, `mild`, `mid`, `dark`), `secondary` (`lightest`, `light`, `mid`, `dark`, `darkest`, `deep`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Translucent tones | `$gray-jet-50`, `$gray-jet-80`, `$gray-jet-95`, `$shade-25` |
 | Form | `$select-arrow-color`, `$radius-sm`, `$touch-target` |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (`accent`, `accent-bright`, `accent-deep`, `focus-ring`, `link-text`) |
@@ -186,6 +186,15 @@ Intended, approved differences from the original build's colors.
 | `.nav-icon { background }` | Renamed `.nav__toggle-icon`, which sets `background-color`; the color is `#f0f2f3` as before. |
 | `.nav-icon:after { background }` | Renamed `.nav__toggle-icon:after`, which sets `background-color`; the color is `#f0f2f3` as before. |
 | `.nav-icon:before { background }` | Renamed `.nav__toggle-icon:before`, which sets `background-color`; the color is `#f0f2f3` as before. |
+
+## 3.6 Color remap
+
+Each row is an original color the new stylesheet holds as another value; the audit reads the original as the new value.
+
+| Original | New | Reason |
+|---|---|---|
+| `#708090` | `#5a6877` | `slate` `mid` is `gray` `mid` (owner, 2026-12-14). |
+| `#000000` | `#21262b` | `mono` `ink` is `gray` `jet` (owner, 2026-12-14). |
 
 ## 4.3 Image mixins
 
