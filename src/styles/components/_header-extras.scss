@@ -10,7 +10,8 @@
   color: color(secondary, lightest);
 }
 
-// The primary button in the bar takes the accent fill, so it differs from the plain buttons beside it.
+// The primary button in the bar takes the accent fill, so it differs from the plain buttons
+// beside it. .button--primary is set by src/components/Nav.tsx, src/utils/header.config.ts.
 .header-container .button--primary {
   background-color: theme(accent-deep);
   color: theme(text);
