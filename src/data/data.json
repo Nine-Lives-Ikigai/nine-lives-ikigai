@@ -698,7 +698,9 @@
     "complianceNote": "This policy meets the disclosure requirements of the California Online Privacy Protection Act (Cal. Bus. & Prof. Code § 22575 et seq.)."
   },
   "notFound": {
-    "title": "(404) Page Not Found",
-    "body": "The page you're looking for doesn't exist."
+    "title": "404",
+    "body": "This page wandered off, as cats do.",
+    "buttonText": "Return to the homepage",
+    "buttonHref": "/"
   }
 }

@@ -142,3 +142,12 @@
   display: block;
   margin: 0 auto;
 }
+
+// Centers a page's single block both ways inside .content, whose height is the viewport less the
+// fixed header and footer. The 404 page uses it.
+.content--center {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - #{$header-height} - #{$footer-height});
+}

@@ -267,7 +267,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | Partial | Classes | Appearance |
 |---|---|---|
 | `_typography` | element rules | Themed |
-| `_flex` | `.flex-content`, `.flex--tall`, `.flex--center`, `.flex--column-mobile` | Layout only |
+| `_flex` | `.flex-content`, `.flex--center`, `.flex--column-mobile` | Layout only |
 | `_forms` | `.form__honeypot` | Brand fills |
 | `_header` | `.header-container`, `.fixed`, `.button`, `.header-container--slim`, `.header-controls`, `.header-logo` | Brand bar |
 | `_header-extras` | `.header-container`, `.button--primary` | Brand bar |
@@ -280,14 +280,14 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_cards` | `.flex-content`, `.card-grid`, `.cat-card`, `.cat-card__image`, `.cat-card__body`, `.cat-card__name`, `.cat-card__meta`, `.cat-card__description`, `.service-card`, `.service-card__number`, `.service-card__title`, `.service-card__description`, `.service-card__button`, `.xl-card`, `.xl-card__title` | Themed; service and xl cards brand |
 | `_filters` | `.filters__bar`, `.filters__controls`, `.filters__controls--open` | Layout only |
 | `_gallery` | `.cat-gallery`, `.cat-gallery__main`, `.cat-gallery__image`, `.cat-gallery__thumbnails`, `.thumbnail-button`, `.thumbnail-button--active`, `.gallery-button`, `.gallery-button--prev`, `.gallery-button--next`, `.gallery-button--lightbox-close`, `.cat-gallery__lightbox`, `.cat-gallery__lightbox-image`, `.cat-gallery__lightbox-counter` | Themed; buttons and lightbox brand |
-| `_sections` | `.main-container`, `.section`, `.section--hero`, `.section--hero-small`, `.section--primary`, `.section--dark`, `.section__title`, `.section__label`, `.section__body`, `.cat-card__description`, `.section__content`, `.section__quote`, `.section__cite`, `.section__embed-frame` | Themed; `--primary` and `--dark` bands brand |
+| `_sections` | `.main-container`, `.content--center`, `.section`, `.section--hero`, `.section--hero-small`, `.section--primary`, `.section--dark`, `.section__title`, `.section__label`, `.section__body`, `.cat-card__description`, `.section__content`, `.section__quote`, `.section__cite`, `.section__embed-frame` | Themed; `--primary` and `--dark` bands brand |
 | `_site-mixins` | `.center`, `.full` | None |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.cat-card__cta`, `.cat-detail__meta`, `.section__group`, `.section__group-title`, `.section__hero`, `.section__hero--page`, `.section__item`, `.nav__toggle-switch`.
+Markup hooks with no rule: `.cat-card__cta`, `.cat-detail__meta`, `.section__group`, `.section__group-title`, `.section__hero`, `.section__hero--page`, `.section__item`, `.nav__toggle-switch`, `.content`.
 
 ## 12.4 Runtime class names
 
