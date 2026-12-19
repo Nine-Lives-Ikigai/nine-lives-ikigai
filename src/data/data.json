@@ -9,10 +9,8 @@
       "name": "",
       "nickname": "",
       "secret": "",
-      "hero": "/cats/cat-01.jpg",
-      "images": [
-        { "image": "/cats/cat-01.jpg" }
-      ],
+      "hero": "",
+      "images": [],
       "sex": "Male",
       "age": "Adult",
       "dob": "YYYY/MM/DD",
@@ -29,12 +27,12 @@
       "name": "Galileo",
       "nickname": "Gali",
       "secret": "aka Star Platinum (or S.P.)",
-      "hero": "/cats/gali-01.jpg",
+      "hero": "/cats/gali-01.webp",
       "images": [
-        { "image": "/cats/gali-01.jpg" },
-        { "image": "/cats/gali-02.jpg" },
-        { "image": "/cats/gali-03.jpg" },
-        { "image": "/cats/gali-04.jpg" }
+        { "image": "/cats/gali-01.webp" },
+        { "image": "/cats/gali-02.webp" },
+        { "image": "/cats/gali-03.webp" },
+        { "image": "/cats/gali-04.webp" }
       ],
       "sex": "Male",
       "age": "Adult",
@@ -52,12 +50,12 @@
       "name": "Copernicus",
       "nickname": "Cooper",
       "secret": "aka Za Warudo (or Z.W.)",
-      "hero": "/cats/cooper-01.jpg",
+      "hero": "/cats/cooper-01.webp",
       "images": [
-        { "image": "/cats/cooper-01.jpg" },
-        { "image": "/cats/cooper-02.jpg" },
-        { "image": "/cats/cooper-03.jpg" },
-        { "image": "/cats/cooper-04.jpg" }
+        { "image": "/cats/cooper-01.webp" },
+        { "image": "/cats/cooper-02.webp" },
+        { "image": "/cats/cooper-03.webp" },
+        { "image": "/cats/cooper-04.webp" }
       ],
       "sex": "Male",
       "age": "Adult",
