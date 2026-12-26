@@ -3,15 +3,17 @@ import type { CatListing } from '../utils/cat';
 interface CatCardProps {
   cat: CatListing;
   isBonded?: boolean;
+  /** Heading level of the cat's name: h2 under a page's h1, h3 under an h2. */
+  headingLevel?: 'h2' | 'h3';
 }
 
-const CatCard = ({ cat, isBonded = false }: CatCardProps) => (
+const CatCard = ({ cat, isBonded = false, headingLevel: Heading = 'h3' }: CatCardProps) => (
   <div className="cat-card flex__small--12 flex__large--4">
     <a href={`/adopt/${cat.id}`}>
       <img src={cat.hero} alt={cat.name} className="cat-card__image" />
     </a>
     <div className="cat-card__body">
-      <h3 className="cat-card__name">{cat.name}</h3>
+      <Heading className="cat-card__name">{cat.name}</Heading>
       <p className="cat-card__meta">
         {cat.age} &middot; {cat.sex} {isBonded && <>&middot; Bonded Pair</>}
       </p>
