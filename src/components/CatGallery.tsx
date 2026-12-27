@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CatImage } from '../utils/cat';
 
 interface CatGalleryProps {
@@ -34,19 +34,33 @@ const CatGallery = ({ name, hero, images, secret }: CatGalleryProps) => {
   const showPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
   const showNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
 
+  const imageRef = useRef<HTMLImageElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Closing the lightbox returns focus to the photo that opened it.
+  const closeLightbox = useCallback(() => {
+    setIsFullscreen(false);
+    imageRef.current?.focus();
+  }, []);
+
+  // The lightbox takes focus when it opens, so the keyboard continues inside it.
+  useEffect(() => {
+    if (isFullscreen) closeRef.current?.focus();
+  }, [isFullscreen]);
+
   // Keyboard support while the lightbox is open: arrows to navigate, Esc to close.
   useEffect(() => {
     if (!isFullscreen) return undefined;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsFullscreen(false);
+      if (event.key === 'Escape') closeLightbox();
       if (event.key === 'ArrowLeft') showPrev();
       if (event.key === 'ArrowRight') showNext();
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isFullscreen, showPrev, showNext]);
+  }, [isFullscreen, closeLightbox, showPrev, showNext]);
 
   if (gallery.length === 0) return null;
 
@@ -68,11 +82,21 @@ const CatGallery = ({ name, hero, images, secret }: CatGalleryProps) => {
         )}
 
         <img
+          ref={imageRef}
           src={activeSrc}
           alt={captionLabel}
           title={secret}
           className="cat-gallery__image"
+          role="button"
+          tabIndex={0}
+          aria-label={`Open ${captionLabel} full screen`}
           onClick={() => setIsFullscreen(true)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              setIsFullscreen(true);
+            }
+          }}
         />
 
         {hasMultiple && (
@@ -114,12 +138,16 @@ const CatGallery = ({ name, hero, images, secret }: CatGalleryProps) => {
           role="dialog"
           aria-modal="true"
           aria-label={`${name} photos`}
-          onClick={() => setIsFullscreen(false)}
+          tabIndex={-1}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeLightbox();
+          }}
         >
           <button
+            ref={closeRef}
             type="button"
             className="gallery-button gallery-button--lightbox-close"
-            onClick={() => setIsFullscreen(false)}
+            onClick={closeLightbox}
             aria-label="Close"
           >
             &times;
@@ -129,10 +157,7 @@ const CatGallery = ({ name, hero, images, secret }: CatGalleryProps) => {
             <button
               type="button"
               className="gallery-button gallery-button--prev"
-              onClick={(event) => {
-                event.stopPropagation();
-                showPrev();
-              }}
+              onClick={showPrev}
               aria-label="Previous photo"
             >
               &#8249;
@@ -144,17 +169,13 @@ const CatGallery = ({ name, hero, images, secret }: CatGalleryProps) => {
             alt={captionLabel}
             title={secret}
             className="cat-gallery__lightbox-image"
-            onClick={(event) => event.stopPropagation()}
           />
 
           {hasMultiple && (
             <button
               type="button"
               className="gallery-button gallery-button--next"
-              onClick={(event) => {
-                event.stopPropagation();
-                showNext();
-              }}
+              onClick={showNext}
               aria-label="Next photo"
             >
               &#8250;
