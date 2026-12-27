@@ -1,4 +1,4 @@
-import type { CatListing } from '../utils/cat';
+import { ageLabel, type CatListing } from '../utils/cat';
 
 interface CatCardProps {
   cat: CatListing;
@@ -15,7 +15,7 @@ const CatCard = ({ cat, isBonded = false, headingLevel: Heading = 'h3' }: CatCar
     <div className="cat-card__body">
       <Heading className="cat-card__name">{cat.name}</Heading>
       <p className="cat-card__meta">
-        {cat.age} &middot; {cat.sex} {isBonded && <>&middot; Bonded Pair</>}
+        {ageLabel(cat)} &middot; {cat.sex} {isBonded && <>&middot; Bonded Pair</>}
       </p>
       <p className="cat-card__description">{cat.blurb}</p>
       <a href={`/adopt/${cat.id}`} className="button">
