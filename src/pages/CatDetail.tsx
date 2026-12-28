@@ -1,6 +1,7 @@
 import CtaButton from '../components/CtaButton';
 import CatGallery from '../components/CatGallery';
 import { Navigate, useParams } from 'react-router-dom';
+import { ageLabel } from '../utils/cat';
 import type { CatDetailData } from '../utils/data';
 
 interface CatDetailProps {
@@ -39,7 +40,7 @@ const CatDetail = ({ data }: CatDetailProps) => {
             <div className="flex__small--12 flex__large--6">
               <div className="cat-detail__meta">
                 <p className="cat-card__meta">
-                  Age &middot; <span>{cat.age}</span>
+                  Age &middot; <span>{ageLabel(cat)}</span>
                 </p>
                 <p className="cat-card__meta">
                   Sex &middot; <span>{cat.sex}</span>

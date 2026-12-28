@@ -174,6 +174,19 @@ Light text (`#f0f2f3`) on the brand fill `#678557` is 3.69:1; on the input fill 
 
 Exempt role: dark `fill-strong` (2.67:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
 
+**3.5.2** Accepted contrast pairs: the text and background colors below are the site's own colors (owner, 2026-12-26). The rendered audit lists a pair in this table as an exception and does not count it as a violation; any other pair still counts.
+
+| Text | Background | Reason |
+|---|---|---|
+| `#ffd700` | `#678557` | Brand colors, 4.22:1 (owner, 2026-12-26). |
+| `#f0f2f3` | `#ccac00` | Brand colors, 3.20:1 (owner, 2026-12-26). |
+| `#ffd700` | `#a38900` | Brand colors, 3.66:1 (owner, 2026-12-26). |
+| `#f0f2f3` | `#678557` | Brand colors, 3.68:1 (owner, 2026-12-26). |
+| `#e5c100` | `#80a06f` | Brand colors, 2.59:1 (owner, 2026-12-26). |
+| `#f0f2f3` | `#80a06f` | Brand colors, 4.00:1 (owner, 2026-12-26). |
+| `#ffe34c` | `#678557` | Brand colors, 4.49:1 (owner, 2026-12-26). |
+| `#e5c100` | `#678557` | Brand colors, 3.44:1 (owner, 2026-12-26). |
+
 ## 3.6 Color audit exceptions
 
 Intended, approved differences from the original build's colors.
@@ -283,9 +296,9 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_sections` | `.main-container`, `.content--center`, `.section`, `.section--hero`, `.section--hero-small`, `.section--primary`, `.section--dark`, `.section__title`, `.section__label`, `.section__body`, `.cat-card__description`, `.section__content`, `.section__quote`, `.section__cite`, `.section__embed-frame` | Themed; `--primary` and `--dark` bands brand |
 | `_site-mixins` | `.center`, `.full` | None |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
-| `_base` | element rules, `.main-container`, `.main-content` | Themed |
+| `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
 | `_app-root` | `.app-root` | Layout only |
-| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
+| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0`, `.visually-hidden` | None |
 
 Markup hooks with no rule: `.cat-card__cta`, `.cat-detail__meta`, `.section__group`, `.section__group-title`, `.section__hero`, `.section__hero--page`, `.section__item`, `.nav__toggle-switch`, `.content`.
 

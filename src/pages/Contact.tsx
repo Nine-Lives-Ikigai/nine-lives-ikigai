@@ -14,6 +14,9 @@ interface ContactProps {
 // hardcoding it here isn't a secret exposure the way an API key would be.
 const FORM_ENDPOINT_URL = 'https://api.ninelivesikigai.org/contact';
 
+// The autocomplete token of a field, by its input type.
+const AUTOCOMPLETE: Record<string, string | undefined> = { email: 'email', tel: 'tel' };
+
 const Contact = ({ data }: ContactProps) => {
   const { pageHeader, form, info, faq, footerCta } = data;
 
@@ -137,6 +140,7 @@ const Contact = ({ data }: ContactProps) => {
                           type={field.type}
                           id={field.name}
                           name={field.name}
+                          autoComplete={AUTOCOMPLETE[field.type]}
                           required={field.required}
                           placeholder={field.placeholder}
                           value={values[field.name] ?? ''}
